@@ -74,29 +74,30 @@
 var STAGES=['Pregunta','Fuentes','Método','Datos','Redacción','Pulir'];
 var T=[
  {t:'Cómo convertir algo que te da curiosidad en una verdadera pregunta de investigación',u:'https://docs.google.com/document/d/1nVnuUoVIyM6Ihmu_fk1vrGmqIl_D9-2k-HOGaQJmmaE/view',s:'Pregunta',f:'Written',m:7,d:'De "me pregunto por qué…" a algo que realmente puedas responder.'},
- {t:'¿Mi pregunta es demasiado grande?',s:'Pregunta',f:'Video',m:4,d:'Una prueba rápida para achicar una pregunta enorme y hacerla posible.'},
+ {t:'Developing a Research Question',u:'https://www.youtube.com/watch?v=aF1Yu1aL2hw',s:'Pregunta',f:'Video',d:''},
  {t:'Encontrar fuentes sin una biblioteca',s:'Fuentes',f:'Written',m:6,d:'Lugares gratuitos para encontrar investigación real, y cómo buscar en ellos.'},
  {t:'Cómo leer un artículo de investigación cuando nunca has leído uno',u:'https://docs.google.com/document/d/1zKUi9cPuPixOMhnAbALlxdZV9FQ56WyFb4XdD7TOa6s/view',s:'Fuentes',f:'Written',m:8,d:'Lee primero tres partes. Al principio, sáltate el resto.'},
- {t:'Cómo organizar tus fuentes',s:'Fuentes',f:'Video',m:5,d:'Una tabla sencilla que te ahorra horas después.'},
+ {t:'Using Google Scholar',u:'https://www.youtube.com/watch?v=gAohG8B6aGQ',s:'Fuentes',f:'Video',d:''},
  {t:'Elegir un método sencillo',s:'Método',f:'Written',m:6,d:'Encuesta, entrevista, experimento o revisión: ¿cuál va contigo?'},
- {t:'Haz tu primera encuesta',s:'Datos',f:'Video',m:6,d:'Preguntas que consiguen respuestas sinceras, no suposiciones.'},
+ {t:'How to Read a Scholarly Article',u:'https://www.youtube.com/watch?v=ThCL_3GQZSc',s:'Fuentes',f:'Video',d:''},
  {t:'Escribir un primer borrador sin bloquearte',s:'Redacción',f:'Written',m:7,d:'Que esté desordenado es parte del proceso. Un plan para tu primera página.'},
- {t:'Citas APA en 5 minutos',s:'Pulir',f:'Video',m:5,d:'El formato, con ejemplos reales que puedes copiar.'},
- {t:'Cómo escribirle a un profesor sin conocerlo siendo estudiante de colegio',u:'https://docs.google.com/document/d/17Qsj9p0yGwgCHeVGVWiE44ofTihaEcB3xgA5wlWI9P4/view',s:'Pulir',f:'Written',m:6,d:'Un correo corto y amable que la gente sí responde.'}
+ {t:'APA 7th Edition: References',u:'https://www.youtube.com/watch?v=J6BxAhOdy8A',s:'Pulir',f:'Video',d:''},
+ {t:'Cómo escribirle a un profesor sin conocerlo siendo estudiante de colegio',u:'https://docs.google.com/document/d/17Qsj9p0yGwgCHeVGVWiE44ofTihaEcB3xgA5wlWI9P4/view',s:'Pulir',f:'Written',m:6,d:'Un correo corto y amable que la gente sí responde.'},
+ {t:'How to write a high school research inquiry email',u:'https://www.youtube.com/watch?v=CMrfWjZyeOQ',s:'Pulir',f:'Video',d:''}
 ];
 var F=[
  {l:"Todavía no tengo una idea",c:'cat-thinking',say:'Totalmente normal. Todo proyecto empieza con un pequeño "¿y eso por qué?". Busquemos el tuyo.',p:[0,1]},
  {l:"Me estoy ahogando en fuentes",c:'cat-reading',say:"Respira. No necesitas leerlo todo, solo las pocas cosas correctas.",p:[3,4,2]},
- {l:"Me da miedo escribirle a un profesor",c:'cat-writing',say:"Reciben correos como el tuyo todo el tiempo, y a muchos les encanta ayudar a estudiantes.",p:[9]},
+ {l:"Me da miedo escribirle a un profesor",c:'cat-writing',say:"Reciben correos como el tuyo todo el tiempo, y a muchos les encanta ayudar a estudiantes.",p:[9,10]},
  {l:"Me bloqueé escribiendo mi borrador",c:'cat-writing',say:"Los primeros borradores son desordenados a propósito. Escribamos solo una página.",p:[7]},
  {l:"Mis citas son un desastre",c:'cat-excited',say:"En cinco minutos quedarán ordenadas. Arreglémoslas juntos.",p:[8,4]},
- {l:"No sé cómo recoger datos",c:'cat-thinking',say:"Empieza simple. Una encuesta pequeña bien hecha vale más que una enorme que nunca se hace.",p:[5,6]}
+ {l:"No sé cómo recoger datos",c:'cat-thinking',say:"Empieza simple. Una encuesta pequeña bien hecha vale más que una enorme que nunca se hace.",p:[5]}
 ];
 function $(id){return document.getElementById(id)}
-function tags(x){return '<div class="meta"><span class="tag">'+x.s+'</span><span class="tag'+(x.f==='Video'?' v':'')+'">'+(x.f==='Video'?'▶ Video':'✎ Escrito')+' · '+x.m+' min</span>'+(x.u?'<span class="tag" style="background:#FFCB56;color:#0F3040">✓ Listo para leer</span>':'')+'</div>'}
+function tags(x){return '<div class="meta"><span class="tag">'+x.s+'</span><span class="tag'+(x.f==='Video'?' v':'')+'">'+(x.f==='Video'?'▶ Video':'✎ Escrito')+(x.m?' · '+x.m+' min':'')+'</span>'+(x.u?'<span class="tag" style="background:#FFCB56;color:#0F3040">'+(x.f==='Video'?'✓ Listo para ver':'✓ Listo para leer')+'</span>':'')+'</div>'}
 
 /* tutorial preview */
-function openT(i){var x=T[i];$('dMeta').innerHTML=tags(x).replace('<div class="meta">','').replace(/<\/div>$/,'');$('dTitle').textContent=x.t;$('dDesc').textContent=x.d;$('dNote').textContent=x.u?'Se abre en Google Docs. Gratis, sin iniciar sesión.':'Todavía estamos puliendo este tutorial para ti. ¡Vuelve pronto!';$('dOpen').hidden=!x.u;if(x.u)$('dOpen').href=x.u;try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+function openT(i){var x=T[i];$('dMeta').innerHTML=tags(x).replace('<div class="meta">','').replace(/<\/div>$/,'');$('dTitle').textContent=x.t;$('dDesc').textContent=x.d;$('dDesc').hidden=!x.d;$('dNote').textContent=x.u?(x.f==='Video'?'Se abre en una pestaña nueva.':'Se abre en Google Docs. Gratis, sin iniciar sesión.'):'Todavía estamos puliendo este tutorial para ti. ¡Vuelve pronto!';$('dOpen').hidden=!x.u;if(x.u){$('dOpen').href=x.u;$('dOpen').textContent=x.f==='Video'?'Ver el video →':'Ir al tutorial →';}try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
 $('dClose').onclick=function(){$('dlg').close()};$('dOpen').onclick=function(){setTimeout(function(){$('dlg').close()},100)};
 
 /* "what's going on" */
