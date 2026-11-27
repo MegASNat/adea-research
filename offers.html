@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Adea offers</title>
+<meta name="description" content="What Adea offers its community right now: the 30-Day Research Sprint and the founding members cohort. Free, always.">
+<meta property="og:title" content="What Adea offers its community">
+<meta property="og:description" content="The 30-Day Research Sprint and the founding members cohort. Free, always.">
+<meta property="og:image" content="https://adea-research.vercel.app/og-image.png">
+<link rel="canonical" href="https://adea-research.vercel.app/offers">
+<link rel="alternate" hreflang="en" href="https://adea-research.vercel.app/offers">
+<link rel="alternate" hreflang="es" href="https://adea-research.vercel.app/es/offers">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#FFF4DE}
+a{color:#3B6BCF}a:hover{color:#2F5BB5}
+[hidden]{display:none!important}
+.ad{font-family:'Nunito',system-ui,sans-serif;color:#0F3040;background:#FFF4DE;-webkit-font-smoothing:antialiased}
+.ad *{box-sizing:border-box}
+.serif{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hl{background:#FFCB56;border-radius:10px;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#0F3040}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#3B6BCF;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s ease,background .2s ease;cursor:pointer;border:0;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.tab:focus-visible,.ftab:focus-visible,.navlink:focus-visible,a:focus-visible{outline:3px solid #3B6BCF;outline-offset:3px}
+.btn-dark{background:#0F3040;color:#FFF4DE}.btn-dark:hover{background:#1B4459;color:#FFF4DE}
+.btn-line{background:transparent;color:#0F3040;box-shadow:inset 0 0 0 1.5px #0F3040}.btn-line:hover{background:#B4E1EB;color:#0F3040}
+.btn-cream{background:#FFF4DE;color:#0F3040}.btn-cream:hover{background:#FFFFFF;color:#0F3040}
+.card{background:#FFFDF8;border:1px solid rgba(15,48,64,.12);border-radius:22px}
+.navlink{color:#0F3040;text-decoration:none;font-weight:600;font-size:14px;padding:8px 4px;border-radius:8px}
+.navlink:hover{color:#3B6BCF}
+.navlinks{display:flex;gap:22px}
+.grid-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stats>div{padding:28px 24px;border-left:1px solid rgba(15,48,64,.14)}
+.stats>div:first-child{border-left:0;padding-left:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.explore{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.tab{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:16px 18px;border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:#0F3040;border-radius:12px;cursor:pointer;min-height:48px}
+.tab:hover{background:rgba(180,225,235,.45)}
+.tab[aria-selected="true"]{background:#FFFDF8;box-shadow:inset 3px 0 0 #3B6BCF, 0 1px 0 rgba(15,48,64,.06)}
+.org{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.flag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.ftab{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;width:100%;padding:14px 0;border:0;border-top:1px solid rgba(15,48,64,.14);background:transparent;font:inherit;color:#0F3040;text-align:left;cursor:pointer;min-height:48px}
+.ftab:hover .ft{color:#3B6BCF}
+.ftab[aria-selected="true"] .ft{text-decoration:underline;text-decoration-color:#FFCB56;text-decoration-thickness:4px;text-underline-offset:5px}
+.foot{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}
+.foot a{color:#0F3040;text-decoration:none;font-size:14px}.foot a:hover{color:#3B6BCF}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:slide 48s linear infinite}
+.track>span{flex:none}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.loop-node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:8px 14px;background:#FFFDF8;border:1px solid rgba(15,48,64,.14);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(15,48,64,.08)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.outline-num{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #0F3040}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;margin-top:32px;background:#0F3040;color:#FFF4DE;border-radius:28px;padding:44px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px;margin-top:28px;border-top:1px solid rgba(255,244,222,.2);padding-top:20px}
+.hand{font-family:'Caveat',cursive;font-weight:700;color:#0F3040;line-height:1.1}
+.sprint-bar{position:relative;overflow:hidden;background:#004AAD;color:#FFFFFF;font-size:15px;text-align:center;padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.sprint-bar .chip{background:#FFCB56;color:#0F3040;font-weight:800;font-size:12px;padding:4px 11px;border-radius:999px}
+.sprint-bar a.go{background:#FFCB56;color:#0F3040;font-weight:800;text-decoration:none;padding:6px 14px;border-radius:999px;font-size:14px}
+.sprint-bar a.go:hover{background:#FFFFFF;color:#004AAD}
+.doodle{position:absolute;pointer-events:none;color:#3B6BCF;overflow:visible}
+.doodle use{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.float{animation:float 6s ease-in-out infinite}
+.spin{animation:spin 22s linear infinite}
+.wig{animation:wig 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.cat{display:block;flex:none;filter:drop-shadow(0 8px 14px rgba(15,48,64,.16));animation:bob 4s ease-in-out infinite}
+.cat-slot{display:grid;place-items:center;text-align:center;border:2px dashed #3B6BCF;border-radius:50%;font-family:'Caveat',cursive;font-weight:700;font-size:20px;line-height:1;color:#3B6BCF;background:rgba(180,225,235,.3);flex:none;animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.scribble path{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.2s ease}
+.scribble.in path{stroke-dashoffset:0}
+.steps>.card:nth-child(odd){transform:rotate(-.8deg)}.steps>.card:nth-child(even){transform:rotate(.7deg)}
+.steps>.card{transition:transform .25s ease}.steps>.card:hover{transform:rotate(0) translateY(-3px)}
+.curious{display:flex;align-items:center;gap:14px;max-width:440px}
+@media (prefers-reduced-motion:reduce){.float,.spin,.wig,.cat,.cat-slot{animation:none}.scribble path{stroke-dashoffset:0;transition:none}}
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;cursor:pointer;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(15,48,64,.3)}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu>div{position:absolute;right:0;top:calc(100% + 10px);display:flex;flex-direction:column;gap:2px;min-width:190px;padding:10px;background:#FFFDF8;border:1px solid rgba(15,48,64,.12);border-radius:18px;box-shadow:0 12px 30px rgba(15,48,64,.12)}
+.nav-menu .navlink{padding:10px 12px}
+@media (max-width:1040px){.navlinks{gap:14px}}
+@media (max-width:820px){.nav-wide{display:none}.nav-menu{display:block}}
+.lang{position:relative}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;padding:10px 12px;border-radius:999px;color:#0F3040}
+.lang summary:hover{background:rgba(180,225,235,.45)}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:focus-visible{outline:3px solid #3B6BCF;outline-offset:3px}
+.lang>div{position:absolute;right:0;top:calc(100% + 10px);display:flex;flex-direction:column;gap:2px;min-width:170px;padding:8px;background:#FFFDF8;border:1px solid rgba(15,48,64,.12);border-radius:16px;box-shadow:0 12px 30px rgba(15,48,64,.12);z-index:60}
+.lang>div a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#0F3040;text-decoration:none;font-weight:700;font-size:14px}
+.lang>div a:hover{background:rgba(180,225,235,.45);color:#0F3040}
+.lang>div a[aria-current]{background:#FFF4DE}
+.lang>div a[aria-current]::after{content:"✓";color:#3B6BCF}
+@media (max-width:560px){header nav{gap:6px!important;padding:6px 6px 6px 12px!important}header nav .btn{padding:0 14px!important;font-size:13px!important;white-space:nowrap}.nav-menu summary{padding:9px 11px}.lang summary{padding:9px 8px}.lang summary>span[aria-hidden]{display:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.btn{transition:none}}
+@media (max-width:980px){
+.grid-hero,.flag{grid-template-columns:minmax(0,1fr)}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats>div{border-left:0;padding-left:0;border-top:1px solid rgba(15,48,64,.14)}
+.three,.org{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:repeat(5,260px);overflow-x:auto;padding-bottom:12px}
+.explore{grid-template-columns:minmax(0,1fr)}
+.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-sm{display:none}
+}
+@media (max-width:560px){.wrap{padding:0 16px}.foot{grid-template-columns:minmax(0,1fr)}.h1{font-size:46px!important}.panel{padding:28px}}
+</style>
+<style>
+.two{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.offer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
+@media (max-width:980px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}.offer{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="d-mag" viewBox="0 0 48 48"><circle cx="20" cy="20" r="11"/><path d="M28 28l11 11M14 17a7 7 0 0 1 5-5"/></symbol>
+<symbol id="d-flask" viewBox="0 0 48 48"><path d="M19 6h10M21 6v13L10 38a4 4 0 0 0 3.5 6h21a4 4 0 0 0 3.5-6L27 19V6M15 31h18"/><circle cx="22" cy="37" r="1.5"/><circle cx="28" cy="35" r="1"/></symbol>
+<symbol id="d-bulb" viewBox="0 0 48 48"><path d="M24 6a12 12 0 0 0-7 21.8V33h14v-5.2A12 12 0 0 0 24 6zM19 38h10M21 43h6M24 33v-8l-3-3M24 25l3-3"/></symbol>
+<symbol id="d-atom" viewBox="0 0 48 48"><circle cx="24" cy="24" r="2.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(-60 24 24)"/></symbol>
+<symbol id="d-spark" viewBox="0 0 48 48"><path d="M24 6c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18z"/></symbol>
+<symbol id="d-paper" viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12zM29 5v9h9M17 22h15M17 28h15M17 34h10"/></symbol>
+<symbol id="d-pencil" viewBox="0 0 48 48"><path d="M8 40l3-11L33 7l8 8-22 22zM29 11l8 8M11 29l8 8"/></symbol>
+<symbol id="d-q" viewBox="0 0 48 48"><path d="M17 16a7 7 0 1 1 10 6.3c-2 1-3 2.5-3 4.7v3"/><circle cx="24" cy="37" r="1.6"/></symbol>
+<symbol id="d-book" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2zM24 12v28"/></symbol>
+<symbol id="d-arrow" viewBox="0 0 48 48"><path d="M6 8c14 2 26 12 30 28M28 32l8 5 3-9"/></symbol>
+<symbol id="d-heart" viewBox="0 0 48 48"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 12-17 22-17 22z"/></symbol>
+</svg>
+<div class="ad" style="min-height: 100vh;">
+
+<header style="position: sticky; top: 12px; z-index: 50; padding: 12px 16px 0;">
+<nav aria-label="Main" style="max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 16px; background: rgba(255,253,248,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(15,48,64,.12); border-radius: 999px; box-shadow: 0 8px 24px rgba(15,48,64,.07);">
+<a href="/" aria-label="Adea home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F3040;">
+<img src="/adea-logo.png" alt="" width="34" height="36" style="width: 34px; height: 36px; object-fit: contain;">
+<span class="serif" style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Adea</span>
+</a>
+<div class="navlinks nav-wide">
+<a class="navlink" href="#sprint">Research Sprint</a>
+<a class="navlink" href="#founding">Founding members</a>
+<a class="navlink" href="/">Back to home</a>
+</div>
+<details class="nav-menu"><summary>Menu</summary><div><a class="navlink" href="#sprint">Research Sprint</a><a class="navlink" href="#founding">Founding members</a><a class="navlink" href="/">Back to home</a></div></details>
+<details class="lang"><summary aria-label="Language: English. Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>EN</span><span aria-hidden="true" style="font-size:10px">▾</span></summary><div><a href="/offers" hreflang="en" lang="en" aria-current="true">English</a><a href="/es/offers" hreflang="es" lang="es">Español</a></div></details>
+<a class="btn btn-dark" href="https://forms.gle/Mxyf3WSvMfv4j68k7" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 20px; font-size: 14px;">Join Adea</a>
+</nav>
+</header>
+
+<main>
+<section style="position: relative; overflow: hidden; padding: 64px 0 40px;">
+<svg class="doodle wig hide-sm" aria-hidden="true" style="left:6%;top:40px;width:30px;height:30px; color:#E0A800;"><use href="#d-spark"/></svg>
+<svg class="doodle float hide-sm" aria-hidden="true" style="right:8%;top:56px;width:54px;height:54px;--r:-8deg;"><use href="#d-book"/></svg>
+<svg class="doodle spin hide-sm" aria-hidden="true" style="right:20%;bottom:10px;width:46px;height:46px; color:#0F3040;"><use href="#d-atom"/></svg>
+<div class="wrap" style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap;">
+<div style="flex: 1 1 520px; min-width: 0;">
+<a href="/" style="font-weight: 700; font-size: 14px; text-decoration: none;">← Back to home</a>
+<div style="margin-top: 22px;"><p class="eyebrow" style="margin: 0;"><i></i>Right now</p></div>
+<h1 class="serif h1" style="margin: 12px 0 0; font-size: 60px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em;">What Adea offers<br>its <span class="hl">community.</span></h1>
+<p style="margin: 20px 0 0; max-width: 580px; font-size: 18px; line-height: 1.6;">Two ways in right now. Both are free, both are for any high schooler, and neither needs experience. Pick one, or do both.</p>
+<p class="hand" style="margin: 14px 0 0; font-size: 24px; color: #3B6BCF; transform: rotate(-2deg); display: inline-block;">no pressure, just a nudge ✿</p>
+</div>
+<img class="cat" src="/cats/cat-reading.png" alt="Adea's cat mascot reading a book" width="170" style="width:170px;height:auto;margin: 0 auto;">
+</div>
+</section>
+
+<section id="sprint" style="position: relative; overflow: hidden; padding: 56px 0 80px; scroll-margin-top: 90px;">
+<svg class="doodle float hide-sm" aria-hidden="true" style="right:4%;top:40px;width:46px;height:46px;--r:12deg;"><use href="#d-flask"/></svg>
+<div class="wrap">
+<div class="offer">
+<div>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #004AAD; color: #FFFFFF;"><span class="dot" style="width: 8px; height: 8px; background: #FFCB56;"></span>Applications open</span>
+<h2 class="serif" style="margin: 16px 0 0; font-size: 48px; line-height: 1.05; font-weight: 700;">The 30-Day <span class="hl">Research Sprint</span></h2>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.6;">Thirty days. One question. One real research draft, with your name on it.</p>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65;">The Sprint is for anyone who has wanted to try research but never knew where to start, or started once and got stuck. You don't need a mentor, money or experience. A rough idea is enough. Every day you do one small step, and the community does it alongside you.</p>
+<ul style="list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid rgba(15,48,64,.12);">
+<li style="display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.55;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>About 20 to 30 minutes a day, for 30 days.</span></li>
+<li style="display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.55;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Any field. You can change your question along the way.</span></li>
+<li style="display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.55;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>You finish with a short research draft that is really yours.</span></li>
+<li style="display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.55;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>The top 15 students win 1:1 mentorship with a researcher.</span></li>
+</ul>
+<div id="sprint-apply" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 28px;">
+<a class="btn btn-dark" href="https://forms.gle/JMfnMyKRcKuJvWQX8" target="_blank" rel="noopener">Apply to the Sprint →</a>
+<span style="font-size: 14px;">About 5 to 7 minutes · free, always</span>
+</div>
+</div>
+<div style="border-radius: 28px; background: #004AAD; color: #FFFFFF; padding: 32px; position: relative;">
+<p class="hand" style="margin: 0; font-size: 26px; color: #FFCB56;">the sprint, at a glance</p>
+<div class="facts" style="border-top-color: rgba(255,255,255,.25); grid-template-columns: repeat(2, minmax(0,1fr));">
+<div><p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">30 days</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">One small step a day</p></div>
+<div><p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">20–30 min</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Each day</p></div>
+<div><p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">$0</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Free, always</p></div>
+<div><p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">Top 15</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Students win 1:1 mentorship</p></div>
+</div>
+<p style="margin: 24px 0 0; padding-right: 90px; font-size: 15px; line-height: 1.6; opacity: .92;">Dates are shared with everyone who applies, before the Sprint begins.</p>
+<img class="cat" src="/cats/cat-writing.png" alt="" aria-hidden="true" width="150" style="width:150px;height:auto;position:absolute;right:-26px;bottom:-60px;">
+</div>
+</div>
+<h3 class="serif" style="margin: 64px 0 0; font-size: 28px; font-weight: 600;">What the four weeks look like</h3>
+<p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6; max-width: 620px;">A rough shape, not a strict schedule. If you need to loop back a step, that's normal.</p>
+<div class="two" style="margin-top: 24px;">
+<div class="card" style="padding: 22px; background: #FFF4DE; transform: rotate(-1deg);"><p class="hand" style="margin: 0; font-size: 24px; color: #3B6BCF;">Week 1</p><h4 class="serif" style="margin: 6px 0 0; font-size: 21px; font-weight: 600;">Find your question</h4><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Turn a curiosity into a question you can actually answer.</p></div>
+<div class="card" style="padding: 22px; background: #FFF4DE; transform: rotate(0.8deg);"><p class="hand" style="margin: 0; font-size: 24px; color: #3B6BCF;">Week 2</p><h4 class="serif" style="margin: 6px 0 0; font-size: 21px; font-weight: 600;">Read what exists</h4><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Gather a handful of good sources and see what people already know.</p></div>
+<div class="card" style="padding: 22px; background: #FFF4DE; transform: rotate(-0.6deg);"><p class="hand" style="margin: 0; font-size: 24px; color: #3B6BCF;">Week 3</p><h4 class="serif" style="margin: 6px 0 0; font-size: 21px; font-weight: 600;">Plan and gather</h4><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Pick a simple method and collect or analyze your evidence.</p></div>
+<div class="card" style="padding: 22px; background: #FFF4DE; transform: rotate(1deg);"><p class="hand" style="margin: 0; font-size: 24px; color: #3B6BCF;">Week 4</p><h4 class="serif" style="margin: 6px 0 0; font-size: 21px; font-weight: 600;">Write the draft</h4><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Put it together into a short research draft, with your name on it.</p></div>
+</div>
+</div>
+</section>
+
+<section id="founding" style="position: relative; overflow: hidden; padding: 80px 0 88px; background: #FFFDF8; border-top: 1px solid rgba(15,48,64,.12); border-bottom: 1px solid rgba(15,48,64,.12); scroll-margin-top: 90px;">
+<svg class="doodle float hide-sm" aria-hidden="true" style="left:4%;top:50px;width:36px;height:36px;--r:-10deg; color:#E06C8A;"><use href="#d-heart"/></svg>
+<svg class="doodle float hide-sm" aria-hidden="true" style="right:5%;bottom:50px;width:42px;height:42px;--r:6deg;animation-delay:-2s;"><use href="#d-pencil"/></svg>
+<div class="wrap">
+<div class="offer">
+<div>
+<span style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(15,48,64,.25);"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Rolling · 2026/27</span>
+<h2 class="serif" style="margin: 16px 0 0; font-size: 48px; line-height: 1.05; font-weight: 700;">Adea <span class="hl">founding members</span></h2>
+<p style="margin: 16px 0 0; font-size: 19px; line-height: 1.6;">Be one of the first people in the community, and help decide what it becomes.</p>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.65;">Adea is brand new, which means the first members get a real say. Founding members tell us what's confusing, what's missing and what would actually help, and we build it with them.</p>
+<ul style="list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid rgba(15,48,64,.12);">
+<li style="display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.55;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Shape what we build, from tutorials to how the community works.</span></li>
+<li style="display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.55;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Test the workspace early, before anyone else.</span></li>
+<li style="display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.55;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Get first access to every new written and video tutorial.</span></li>
+<li style="display: flex; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.55;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Help us design peer pods, small groups by research stage.</span></li>
+</ul>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 28px;">
+<a class="btn btn-dark" href="https://forms.gle/CBrb6Z6zSfdsYG9x8" target="_blank" rel="noopener">Join as a founding member →</a>
+<span style="font-size: 14px;">Open to any high school student</span>
+</div>
+</div>
+<div class="card" style="padding: 32px; background: #FFF4DE; transform: rotate(1deg); position: relative;">
+<p class="hand" style="margin: 0; font-size: 26px; color: #3B6BCF;">who it's for</p>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65;">Curious students who haven't started yet, students who started and got stuck, and students already deep in a project who want to help others. All three are welcome.</p>
+<div class="facts" style="border-top-color: rgba(15,48,64,.15); grid-template-columns: repeat(2, minmax(0,1fr));">
+<div><p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">$0</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Cost</p></div>
+<div><p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">Rolling</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Join anytime</p></div>
+<div><p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">Early</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Workspace access</p></div>
+<div><p class="serif" style="margin: 0; font-size: 26px; font-weight: 600;">Real</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Say in what we build</p></div>
+</div>
+<img class="cat" src="/cats/cat-excited.png" alt="" aria-hidden="true" width="110" style="width:110px;height:auto;position:absolute;right:-26px;top:-70px;">
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 80px 0 96px;">
+<div class="wrap" style="text-align: center;">
+<p class="hand" style="margin: 0; font-size: 28px; color: #3B6BCF;">not sure which one?</p>
+<h2 class="serif" style="margin: 8px 0 0; font-size: 40px; font-weight: 600;">Just join Adea. We'll keep you posted.</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 26px;">
+<a class="btn btn-dark" href="https://forms.gle/Mxyf3WSvMfv4j68k7" target="_blank" rel="noopener">Join Adea →</a>
+<a class="btn btn-line" href="/">Back to home</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid rgba(15,48,64,.14); padding: 32px 0; background: #FFFDF8;">
+<div class="wrap" style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px;">
+<span>© 2026 Adea. All rights reserved.</span>
+<span style="display: flex; gap: 18px; flex-wrap: wrap;"><a href="https://www.linkedin.com/in/adea-research-80b11744a/" target="_blank" rel="noopener" style="color: #0F3040; text-decoration: none;">LinkedIn</a><a href="/terms" style="color: #0F3040; text-decoration: none;">Terms</a><a href="/privacy" style="color: #0F3040; text-decoration: none;">Privacy</a><a href="/cookies" style="color: #0F3040; text-decoration: none;">Cookies</a><a href="/code-of-conduct" style="color: #0F3040; text-decoration: none;">Code of conduct</a></span>
+</div>
+</footer>
+</div>
+<script src="/cookie-notice.js" defer></script>
+<script>
+document.querySelectorAll('.lang a[hreflang]').forEach(function (a) {
+  a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+});
+</script>
+</body>
+</html>

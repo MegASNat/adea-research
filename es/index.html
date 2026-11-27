@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adea: Investigar no es difícil. Solo es nuevo.</title>
+<meta name="description" content="Un espacio gratuito, centrado en la comunidad, para que estudiantes de secundaria empiecen a investigar o lo retomen: una comunidad de pares, sesiones con mentores voluntarios y un espacio de trabajo tranquilo.">
+<meta property="og:title" content="Adea: Investigar no es difícil. Solo es nuevo.">
+<meta property="og:description" content="Un espacio gratuito, centrado en la comunidad, para que estudiantes de secundaria empiecen a investigar o lo retomen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adea-research.vercel.app/es">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Adea">
+<meta property="og:image" content="https://adea-research.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Adea: Investigar no es difícil. Solo es nuevo. Una comunidad gratuita para estudiantes de secundaria.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://adea-research.vercel.app/og-image.png">
+<link rel="canonical" href="https://adea-research.vercel.app/es">
+<link rel="alternate" hreflang="en" href="https://adea-research.vercel.app/">
+<link rel="alternate" hreflang="es" href="https://adea-research.vercel.app/es">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..800,100;1,9..144,400..700,100&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#FFF4DE}
+a{color:#3B6BCF}a:hover{color:#2F5BB5}
+[hidden]{display:none!important}
+.ad{font-family:'Nunito',system-ui,sans-serif;color:#0F3040;background:#FFF4DE;-webkit-font-smoothing:antialiased}
+.ad *{box-sizing:border-box}
+.serif{font-family:'Fraunces',Georgia,serif;font-variation-settings:'SOFT' 100}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hl{background:#FFCB56;border-radius:10px;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.02em;color:#0F3040}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:#3B6BCF;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s ease,background .2s ease;cursor:pointer;border:0;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.tab:focus-visible,.ftab:focus-visible,.navlink:focus-visible,a:focus-visible{outline:3px solid #3B6BCF;outline-offset:3px}
+.btn-dark{background:#0F3040;color:#FFF4DE}.btn-dark:hover{background:#1B4459;color:#FFF4DE}
+.btn-line{background:transparent;color:#0F3040;box-shadow:inset 0 0 0 1.5px #0F3040}.btn-line:hover{background:#B4E1EB;color:#0F3040}
+.btn-cream{background:#FFF4DE;color:#0F3040}.btn-cream:hover{background:#FFFFFF;color:#0F3040}
+.card{background:#FFFDF8;border:1px solid rgba(15,48,64,.12);border-radius:22px}
+.navlink{color:#0F3040;text-decoration:none;font-weight:600;font-size:14px;padding:8px 4px;border-radius:8px}
+.navlink:hover{color:#3B6BCF}
+.navlinks{display:flex;gap:22px}
+.grid-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.stats>div{padding:28px 24px;border-left:1px solid rgba(15,48,64,.14)}
+.stats>div:first-child{border-left:0;padding-left:0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.explore{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+.tab{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:16px 18px;border:0;background:transparent;font:inherit;font-weight:700;font-size:15px;color:#0F3040;border-radius:12px;cursor:pointer;min-height:48px}
+.tab:hover{background:rgba(180,225,235,.45)}
+.tab[aria-selected="true"]{background:#FFFDF8;box-shadow:inset 3px 0 0 #3B6BCF, 0 1px 0 rgba(15,48,64,.06)}
+.org{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.flag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.ftab{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;width:100%;padding:14px 0;border:0;border-top:1px solid rgba(15,48,64,.14);background:transparent;font:inherit;color:#0F3040;text-align:left;cursor:pointer;min-height:48px}
+.ftab:hover .ft{color:#3B6BCF}
+.ftab[aria-selected="true"] .ft{text-decoration:underline;text-decoration-color:#FFCB56;text-decoration-thickness:4px;text-underline-offset:5px}
+.foot{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}
+.foot a{color:#0F3040;text-decoration:none;font-size:14px}.foot a:hover{color:#3B6BCF}
+.marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:slide 48s linear infinite}
+.track>span{flex:none}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.loop-node{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:8px 14px;background:#FFFDF8;border:1px solid rgba(15,48,64,.14);border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 6px 18px rgba(15,48,64,.08)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.outline-num{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:96px;line-height:1;color:transparent;-webkit-text-stroke:1.5px #0F3040}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center;margin-top:32px;background:#0F3040;color:#FFF4DE;border-radius:28px;padding:44px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:16px;margin-top:28px;border-top:1px solid rgba(255,244,222,.2);padding-top:20px}
+.hand{font-family:'Caveat',cursive;font-weight:700;color:#0F3040;line-height:1.1}
+.sprint-bar{position:relative;overflow:hidden;background:#004AAD;color:#FFFFFF;font-size:15px;text-align:center;padding:12px 16px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.sprint-bar .chip{background:#FFCB56;color:#0F3040;font-weight:800;font-size:12px;padding:4px 11px;border-radius:999px}
+.sprint-bar a.go{background:#FFCB56;color:#0F3040;font-weight:800;text-decoration:none;padding:6px 14px;border-radius:999px;font-size:14px}
+.sprint-bar a.go:hover{background:#FFFFFF;color:#004AAD}
+.doodle{position:absolute;pointer-events:none;color:#3B6BCF;overflow:visible}
+.doodle use{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.float{animation:float 6s ease-in-out infinite}
+.spin{animation:spin 22s linear infinite}
+.wig{animation:wig 3.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.cat{display:block;flex:none;filter:drop-shadow(0 8px 14px rgba(15,48,64,.16));animation:bob 4s ease-in-out infinite}
+.cat-slot{display:grid;place-items:center;text-align:center;border:2px dashed #3B6BCF;border-radius:50%;font-family:'Caveat',cursive;font-weight:700;font-size:20px;line-height:1;color:#3B6BCF;background:rgba(180,225,235,.3);flex:none;animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.scribble path{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.2s ease}
+.scribble.in path{stroke-dashoffset:0}
+.steps>.card:nth-child(odd){transform:rotate(-.8deg)}.steps>.card:nth-child(even){transform:rotate(.7deg)}
+.steps>.card{transition:transform .25s ease}.steps>.card:hover{transform:rotate(0) translateY(-3px)}
+.curious{display:flex;align-items:center;gap:14px;max-width:440px}
+@media (prefers-reduced-motion:reduce){.float,.spin,.wig,.cat,.cat-slot{animation:none}.scribble path{stroke-dashoffset:0;transition:none}}
+.nav-menu{display:none;position:relative}
+.nav-menu summary{list-style:none;cursor:pointer;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(15,48,64,.3)}
+.nav-menu summary::-webkit-details-marker{display:none}
+.nav-menu>div{position:absolute;right:0;top:calc(100% + 10px);display:flex;flex-direction:column;gap:2px;min-width:190px;padding:10px;background:#FFFDF8;border:1px solid rgba(15,48,64,.12);border-radius:18px;box-shadow:0 12px 30px rgba(15,48,64,.12)}
+.nav-menu .navlink{padding:10px 12px}
+@media (max-width:1040px){.navlinks{gap:14px}}
+@media (max-width:820px){.nav-wide{display:none}.nav-menu{display:block}}
+.lang{position:relative}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;padding:10px 12px;border-radius:999px;color:#0F3040}
+.lang summary:hover{background:rgba(180,225,235,.45)}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary:focus-visible{outline:3px solid #3B6BCF;outline-offset:3px}
+.lang>div{position:absolute;right:0;top:calc(100% + 10px);display:flex;flex-direction:column;gap:2px;min-width:170px;padding:8px;background:#FFFDF8;border:1px solid rgba(15,48,64,.12);border-radius:16px;box-shadow:0 12px 30px rgba(15,48,64,.12);z-index:60}
+.lang>div a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#0F3040;text-decoration:none;font-weight:700;font-size:14px}
+.lang>div a:hover{background:rgba(180,225,235,.45);color:#0F3040}
+.lang>div a[aria-current]{background:#FFF4DE}
+.lang>div a[aria-current]::after{content:"✓";color:#3B6BCF}
+@media (max-width:560px){header nav{gap:6px!important;padding:6px 6px 6px 12px!important}header nav .btn{padding:0 14px!important;font-size:13px!important;white-space:nowrap}.nav-menu summary{padding:9px 11px}.lang summary{padding:9px 8px}.lang summary>span[aria-hidden]{display:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.btn{transition:none}}
+@media (max-width:980px){
+.grid-hero,.flag{grid-template-columns:minmax(0,1fr)}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats>div{border-left:0;padding-left:0;border-top:1px solid rgba(15,48,64,.14)}
+.three,.org{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:repeat(5,260px);overflow-x:auto;padding-bottom:12px}
+.explore{grid-template-columns:minmax(0,1fr)}
+.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hide-sm{display:none}
+}
+@media (max-width:560px){.wrap{padding:0 16px}.foot{grid-template-columns:minmax(0,1fr)}.h1{font-size:46px!important}.panel{padding:28px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="d-mag" viewBox="0 0 48 48"><circle cx="20" cy="20" r="11"/><path d="M28 28l11 11M14 17a7 7 0 0 1 5-5"/></symbol>
+<symbol id="d-flask" viewBox="0 0 48 48"><path d="M19 6h10M21 6v13L10 38a4 4 0 0 0 3.5 6h21a4 4 0 0 0 3.5-6L27 19V6M15 31h18"/><circle cx="22" cy="37" r="1.5"/><circle cx="28" cy="35" r="1"/></symbol>
+<symbol id="d-bulb" viewBox="0 0 48 48"><path d="M24 6a12 12 0 0 0-7 21.8V33h14v-5.2A12 12 0 0 0 24 6zM19 38h10M21 43h6M24 33v-8l-3-3M24 25l3-3"/></symbol>
+<symbol id="d-atom" viewBox="0 0 48 48"><circle cx="24" cy="24" r="2.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7.5" transform="rotate(-60 24 24)"/></symbol>
+<symbol id="d-spark" viewBox="0 0 48 48"><path d="M24 6c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18 10-2 16-8 18-18z"/></symbol>
+<symbol id="d-paper" viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12zM29 5v9h9M17 22h15M17 28h15M17 34h10"/></symbol>
+<symbol id="d-pencil" viewBox="0 0 48 48"><path d="M8 40l3-11L33 7l8 8-22 22zM29 11l8 8M11 29l8 8"/></symbol>
+<symbol id="d-q" viewBox="0 0 48 48"><path d="M17 16a7 7 0 1 1 10 6.3c-2 1-3 2.5-3 4.7v3"/><circle cx="24" cy="37" r="1.6"/></symbol>
+<symbol id="d-book" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2zM24 12v28"/></symbol>
+<symbol id="d-arrow" viewBox="0 0 48 48"><path d="M6 8c14 2 26 12 30 28M28 32l8 5 3-9"/></symbol>
+<symbol id="d-heart" viewBox="0 0 48 48"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-2 8.5 8.5 0 0 1 17 2c0 12-17 22-17 22z"/></symbol>
+</svg>
+<div class="ad" style="min-height: 100vh;">
+
+<div class="sprint-bar">
+<svg class="doodle wig hide-sm" aria-hidden="true" style="left:6%;top:6px;width:22px;height:22px; color:#FFCB56;"><use href="#d-spark"/></svg>
+<span class="chip">Postulaciones abiertas</span>
+<span><strong>El Reto de Investigación de 30 Días.</strong> Una pregunta, un borrador de investigación real, 30 días. Gratis.</span>
+<a class="go" href="https://forms.gle/JMfnMyKRcKuJvWQX8" target="_blank" rel="noopener">Postula ahora →</a>
+<svg class="doodle wig hide-sm" aria-hidden="true" style="right:7%;top:10px;width:16px;height:16px;animation-delay:-1.4s; color:#B4E1EB;"><use href="#d-spark"/></svg>
+</div>
+
+<header style="position: sticky; top: 12px; z-index: 50; padding: 12px 16px 0;">
+<nav aria-label="Principal" style="max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 16px; background: rgba(255,253,248,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(15,48,64,.12); border-radius: 999px; box-shadow: 0 8px 24px rgba(15,48,64,.07);">
+<a href="#top" aria-label="Inicio de Adea" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F3040;">
+<img src="/adea-logo.png" alt="" width="34" height="36" style="width: 34px; height: 36px; object-fit: contain;">
+<span class="serif" style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">Adea</span>
+</a>
+<div class="navlinks nav-wide">
+<a class="navlink" href="#community">Comunidad</a>
+<a class="navlink" href="#how">Cómo funciona</a>
+<a class="navlink" href="#explore">Explorar</a>
+<a class="navlink" href="#building">Tutoriales</a>
+<a class="navlink" href="#team">Nosotros</a>
+</div>
+<details class="nav-menu"><summary>Menú</summary><div><a class="navlink" href="#community">Comunidad</a><a class="navlink" href="#how">Cómo funciona</a><a class="navlink" href="#explore">Explorar</a><a class="navlink" href="#building">Tutoriales</a><a class="navlink" href="#team">Nosotros</a></div></details>
+<details class="lang"><summary aria-label="Idioma: español. Cambiar idioma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>ES</span><span aria-hidden="true" style="font-size:10px">▾</span></summary><div><a href="/" hreflang="en" lang="en">English</a><a href="/es" hreflang="es" lang="es" aria-current="true">Español</a></div></details>
+<a class="btn btn-dark" href="https://forms.gle/Mxyf3WSvMfv4j68k7" target="_blank" rel="noopener" style="min-height: 44px; padding: 0 20px; font-size: 14px;">Únete a Adea</a>
+</nav>
+</header>
+
+<main id="top">
+
+<section style="position: relative; overflow: hidden; padding: 56px 0 0;">
+<div class="wrap grid-hero">
+<div style="position: relative;">
+<img src="/adea-logo.png" alt="" aria-hidden="true" style="position: absolute; left: 34%; top: -36px; width: 380px; max-width: 80%; opacity: 0.12; pointer-events: none;">
+<div style="position: relative; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+<span class="serif" style="font-size: 18px; font-weight: 600;">La comunidad Adea</span>
+<span style="font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(15,48,64,.25);">Gratis · creada por estudiantes</span>
+</div>
+<h1 class="serif h1" style="position: relative; margin: 22px 0 0; font-size: 68px; line-height: 1.04; font-weight: 700; letter-spacing: -0.02em;">Investigar no es difícil.<br>Solo es <span class="hl" id="word">nuevo.</span></h1>
+<p style="position: relative; margin: 24px 0 0; max-width: 540px; font-size: 19px; line-height: 1.6; color: #0F3040;">Un espacio gratuito para estudiantes de secundaria que quieren empezar a investigar, o retomarlo. Una comunidad de pares, sesiones con mentores voluntarios y un espacio de trabajo tranquilo para tu proyecto.</p>
+<div style="position: relative; display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px;">
+<a class="btn btn-dark" href="https://forms.gle/Mxyf3WSvMfv4j68k7" target="_blank" rel="noopener">Únete a Adea <span aria-hidden="true">→</span></a>
+<a class="btn btn-line" href="#how">Mira cómo funciona <span aria-hidden="true">→</span></a>
+</div>
+<p class="hand" aria-hidden="true" style="position: relative; margin: 14px 0 0 6px; font-size: 22px; transform: rotate(-2deg); color: #3B6BCF;">↑ toma unos 30 segundos, lo prometemos</p>
+<p style="position: relative; margin: 22px 0 0; font-size: 14px; color: #0F3040;"><span style="opacity: .75;">Nuestra promesa</span>   <strong>Gratis, siempre. Nada de pagos entre tú y tu pregunta.</strong></p>
+</div>
+
+<div aria-label="Las seis etapas de la investigación forman un ciclo al que puedes volver" role="img" style="position: relative; width: 100%; max-width: 480px; aspect-ratio: 1 / 1; margin: 0 auto;">
+<svg class="doodle float hide-sm" aria-hidden="true" style="left:-6%;top:2%;width:46px;height:46px;--r:-12deg;"><use href="#d-flask"/></svg>
+<svg class="doodle spin hide-sm" aria-hidden="true" style="right:-4%;top:-2%;width:54px;height:54px; color:#0F3040;"><use href="#d-atom"/></svg>
+<svg class="doodle float hide-sm" aria-hidden="true" style="right:-8%;bottom:16%;width:44px;height:44px;--r:10deg;animation-delay:-2s; color:#E0A800;"><use href="#d-bulb"/></svg>
+<svg class="doodle float hide-sm" aria-hidden="true" style="left:-8%;bottom:10%;width:40px;height:40px;--r:6deg;animation-delay:-3.5s;"><use href="#d-pencil"/></svg>
+<svg viewBox="0 0 400 400" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%;">
+<circle cx="200" cy="200" r="150" fill="none" stroke="#4274D9" stroke-width="2" stroke-dasharray="4 9" stroke-linecap="round"></circle>
+<circle cx="200" cy="200" r="98" fill="#B4E1EB" opacity=".35"></circle>
+<path d="M 330 125 A 150 150 0 0 1 345 165" fill="none" stroke="#4274D9" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M 338 160 L 345 168 L 350 157" fill="none" stroke="#4274D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M 70 275 A 150 150 0 0 1 55 235" fill="none" stroke="#4274D9" stroke-width="2.5" stroke-linecap="round"></path>
+<path d="M 62 240 L 55 232 L 50 243" fill="none" stroke="#4274D9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; width: 46%;">
+<p class="serif" style="margin: 0; font-size: 26px; font-weight: 600; line-height: 1.1;">Tu proyecto</p>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.4;">Vuelve a cualquier etapa. Eso es normal, no un fracaso.</p>
+</div>
+<div aria-hidden="true">
+<div class="loop-node" style="left: 50%; top: 12.5%;"><span class="dot" style="background: #3B6BCF;"></span>Pregunta</div>
+<div class="loop-node" style="left: 82.48%; top: 31.25%;"><span class="dot" style="background: #3B6BCF;"></span>Fuentes</div>
+<div class="loop-node" style="left: 82.48%; top: 68.75%;"><span class="dot" style="background: #FFCB56; box-shadow: 0 0 0 2px #0F3040;"></span>Método</div>
+<div class="loop-node" style="left: 50%; top: 87.5%;"><span class="dot" style="background: #B4E1EB;"></span>Datos</div>
+<div class="loop-node" style="left: 17.52%; top: 68.75%;"><span class="dot" style="background: #B4E1EB;"></span>Redacción</div>
+<div class="loop-node" style="left: 17.52%; top: 31.25%;"><span class="dot" style="background: #B4E1EB;"></span>Pulir</div>
+<div style="position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 10px 18px; background: #FFFDF8; border: 1px solid rgba(15,48,64,.14); border-radius: 999px; font-size: 14px; white-space: nowrap; box-shadow: 0 6px 18px rgba(15,48,64,.08);">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F3040" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<span>¿Qué te da curiosidad?</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="wrap" style="margin-top: 64px;">
+<div class="stats" style="border-top: 1px solid rgba(15,48,64,.14); border-bottom: 1px solid rgba(15,48,64,.14);">
+<div><p class="serif" style="margin: 0; font-size: 40px; font-weight: 600;">$0</p><p style="margin: 6px 0 0; font-size: 14px; font-weight: 700;">Costo para unirte</p><p style="margin: 2px 0 0; font-size: 13px;">Todas las herramientas, siempre</p></div>
+<div><p class="serif" style="margin: 0; font-size: 40px; font-weight: 600;">6</p><p style="margin: 6px 0 0; font-size: 14px; font-weight: 700;">Etapas de investigación</p><p style="margin: 2px 0 0; font-size: 13px;">Mapeadas, no en una sola dirección</p></div>
+<div><p class="serif" style="margin: 0; font-size: 40px; font-weight: 600;">0</p><p style="margin: 6px 0 0; font-size: 14px; font-weight: 700;">Mensajes privados con mentores</p><p style="margin: 2px 0 0; font-size: 13px;">Solo en grupo, seguro por diseño</p></div>
+<div><p class="serif" style="margin: 0; font-size: 40px; font-weight: 600;">1</p><p style="margin: 6px 0 0; font-size: 14px; font-weight: 700;">Espacio de trabajo tranquilo</p><p style="margin: 2px 0 0; font-size: 13px;">Para todo tu proyecto</p></div>
+<div><p class="serif" style="margin: 0; font-size: 40px; font-weight: 600;"><span class="hl">Abierto</span></p><p style="margin: 6px 0 0; font-size: 14px; font-weight: 700;">Miembros fundadores</p><p style="margin: 2px 0 0; font-size: 13px;">Ayúdanos a construirlo</p></div>
+</div>
+</div>
+</section>
+
+<section id="open" style="padding: 88px 0 72px; scroll-margin-top: 90px;">
+<div class="wrap">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
+<div><p class="eyebrow" style="margin: 0;"><i></i>Ahora mismo</p><h2 class="serif" style="margin: 10px 0 0; font-size: 44px; font-weight: 600; letter-spacing: -0.01em;">Lo que está abierto <span class="hl">ahora.</span></h2></div>
+<a href="/es/offers" style="font-weight: 700; font-size: 15px;">Ver todo →</a>
+</div>
+<div style="margin-top: 32px; padding: 28px 0; border-top: 1px solid rgba(15,48,64,.14); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
+<div style="max-width: 680px;">
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px;">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #004AAD; color: #FFFFFF;"><span class="dot" style="width: 8px; height: 8px; background: #FFCB56;"></span>Postulaciones abiertas</span>
+<span>Gratis · no necesitas experiencia</span>
+</div>
+<h3 class="serif" style="margin: 14px 0 0; font-size: 30px; font-weight: 600;">El Reto de Investigación de 30 Días</h3>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.6;">Treinta días, una pregunta y un borrador de investigación real, con tu nombre. Unos 20 a 30 minutos al día, con la comunidad dándote ánimos.</p>
+</div>
+<a class="btn btn-dark" href="https://forms.gle/JMfnMyKRcKuJvWQX8" target="_blank" rel="noopener">Postula al Reto →</a>
+</div>
+<div style="padding: 28px 0; border-top: 1px solid rgba(15,48,64,.14); border-bottom: 1px solid rgba(15,48,64,.14); display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
+<div style="max-width: 680px;">
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 13px;">
+<span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(15,48,64,.2);"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Siempre abierto</span>
+<span>Gratis · abierto a cualquier estudiante de secundaria</span>
+</div>
+<h3 class="serif" style="margin: 14px 0 0; font-size: 30px; font-weight: 600;">Miembros fundadores de Adea 2026/27</h3>
+<p style="margin: 8px 0 0; font-size: 17px; line-height: 1.6;">Sé de las primeras personas en la comunidad. Ayuda a definir lo que construimos, prueba el espacio de trabajo antes que nadie y accede primero a cada tutorial nuevo.</p>
+</div>
+<a class="btn btn-dark" href="https://forms.gle/CBrb6Z6zSfdsYG9x8" target="_blank" rel="noopener">Únete como miembro fundador →</a>
+</div>
+</div>
+</section>
+
+<section id="community" style="padding: 72px 0 96px; border-top: 1px solid rgba(15,48,64,.14); scroll-margin-top: 90px;">
+<div class="wrap">
+<p class="eyebrow" style="margin: 0;"><i></i>Quiénes somos</p>
+<p class="serif" style="margin: 18px 0 0; font-size: 46px; line-height: 1.18; font-weight: 500; letter-spacing: -0.01em; max-width: 1040px;">Más que un grupo de estudio. Una comunidad gratuita, creada por estudiantes, que hace que investigar se sienta <span class="hl">nuevo, no difícil</span>, para cualquiera que quiera empezar, o volver a empezar.</p>
+<div class="three" style="margin-top: 64px;">
+<div style="border-top: 1px solid rgba(15,48,64,.2); padding-top: 20px;"><p style="margin: 0; font-size: 13px; font-weight: 800; color: #3B6BCF;">01</p><h3 class="serif" style="margin: 10px 0 0; font-size: 24px; font-weight: 600;">Gratis, siempre</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65;">Cada tutorial, sesión con mentores y herramienta del espacio de trabajo es gratis. Sin pruebas gratuitas, sin plan premium, nada de pagos entre tú y tu pregunta.</p></div>
+<div style="border-top: 1px solid rgba(15,48,64,.2); padding-top: 20px;"><p style="margin: 0; font-size: 13px; font-weight: 800; color: #3B6BCF;">02</p><h3 class="serif" style="margin: 10px 0 0; font-size: 24px; font-weight: 600;">Creado por estudiantes que también se atascaron</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65;">Nosotros también nos quedamos mirando la página en blanco y el proyecto estancado. Adea es lo que nos hubiera gustado tener: personas y estructura, no presión.</p></div>
+<div style="border-top: 1px solid rgba(15,48,64,.2); padding-top: 20px;"><p style="margin: 0; font-size: 13px; font-weight: 800; color: #3B6BCF;">03</p><h3 class="serif" style="margin: 10px 0 0; font-size: 24px; font-weight: 600;">Primero la comunidad, después el software</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65;">Nunca harás esto solo/a. El espacio de trabajo es la parte tranquila que mantiene tu proyecto en un solo lugar, para que tu tiempo vaya al trabajo de verdad.</p></div>
+</div>
+</div>
+</section>
+
+<section id="how" style="position: relative; overflow: hidden; padding: 88px 0; background: #FFFDF8; border-top: 1px solid rgba(15,48,64,.12); border-bottom: 1px solid rgba(15,48,64,.12); scroll-margin-top: 90px;">
+<div class="wrap">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;">
+<svg class="doodle float hide-sm" aria-hidden="true" style="left:2%;top:40px;width:40px;height:40px;--r:-10deg;"><use href="#d-q"/></svg>
+<svg class="doodle float hide-sm" aria-hidden="true" style="right:3%;bottom:40px;width:44px;height:44px;--r:8deg;animation-delay:-2.5s;"><use href="#d-paper"/></svg>
+<div><p class="eyebrow" style="margin: 0;"><i></i>Cómo funciona</p><h2 class="serif" style="margin: 10px 0 0; font-size: 44px; font-weight: 600;">Cuatro pasos. <span class="hl">Cero costo.</span></h2></div>
+<div class="curious">
+<img class="cat" src="/cats/cat-thinking.png" alt="" aria-hidden="true" width="120" height="118" style="width:120px;height:auto;">
+<div style="position: relative; transform: rotate(-3deg);">
+<p class="hand" style="margin: 0; font-size: 30px;">Cómo pasar de <span style="color: #3B6BCF;">"tengo curiosidad"</span> a un <span style="position: relative; white-space: nowrap;">proyecto real<svg class="scribble" viewBox="0 0 160 14" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: -4px; right: -4px; bottom: -8px; width: calc(100% + 8px); height: 12px; overflow: visible;"><path d="M2 9c30-6 70-8 156-3" fill="none" stroke="#FFCB56" stroke-width="6" stroke-linecap="round"/></svg></span> con Adea.</p>
+<svg class="doodle  hide-sm" aria-hidden="true" style="left:30%;bottom:-46px;width:40px;height:40px;transform:rotate(40deg);"><use href="#d-arrow"/></svg>
+</div>
+</div>
+</div>
+<div class="steps" style="margin-top: 40px;">
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; min-height: 340px; background: #FFF4DE;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start;"><span class="outline-num" aria-hidden="true">1</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border: 1px solid rgba(15,48,64,.2); border-radius: 999px;">Paso 1 / 4</span></div>
+<h3 class="serif" style="margin: auto 0 0; padding-top: 24px; font-size: 26px; font-weight: 600;">Únete</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Inscríbete gratis. Toma unos treinta segundos, y todavía no necesitas un tema.</p>
+<a href="https://forms.gle/Mxyf3WSvMfv4j68k7" target="_blank" rel="noopener" style="margin-top: 16px; font-weight: 700; font-size: 14px;">Únete a Adea →</a>
+</div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; min-height: 340px; background: #FFF4DE;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start;"><span class="outline-num" aria-hidden="true">2</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border: 1px solid rgba(15,48,64,.2); border-radius: 999px;">Paso 2 / 4</span></div>
+<h3 class="serif" style="margin: auto 0 0; padding-top: 24px; font-size: 26px; font-weight: 600;">Encuentra a tu gente</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Conoce a estudiantes que también están descubriendo cómo investigar, en la misma etapa que tú.</p>
+<a href="#explore" style="margin-top: 16px; font-weight: 700; font-size: 14px;">Explora la comunidad →</a>
+</div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; min-height: 340px; background: #FFF4DE;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start;"><span class="outline-num" aria-hidden="true">3</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border: 1px solid rgba(15,48,64,.2); border-radius: 999px;">Paso 3 / 4</span></div>
+<h3 class="serif" style="margin: auto 0 0; padding-top: 24px; font-size: 26px; font-weight: 600;">Elige una pregunta</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Convierte una curiosidad en una pregunta que puedas responder, con la hoja de ruta y tutoriales cortos.</p>
+<a href="#building" style="margin-top: 16px; font-weight: 700; font-size: 14px;">Ver los tutoriales →</a>
+</div>
+<div class="card" style="padding: 24px; display: flex; flex-direction: column; min-height: 340px; background: #FFF4DE;">
+<div style="display: flex; justify-content: space-between; align-items: flex-start;"><span class="outline-num" aria-hidden="true">4</span><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border: 1px solid rgba(15,48,64,.2); border-radius: 999px;">Paso 4 / 4</span></div>
+<h3 class="serif" style="margin: auto 0 0; padding-top: 24px; font-size: 26px; font-weight: 600;">Sigue adelante</h3>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Cuéntanos cómo vas, lleva tus preguntas a las sesiones con mentores y retoma cada vez que te estanques.</p>
+<a href="#explore" style="margin-top: 16px; font-weight: 700; font-size: 14px;">Sesiones con mentores →</a>
+</div>
+<div style="border-radius: 22px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; background: #0F3040; color: #FFF4DE;">
+<p class="serif" style="margin: 0; font-size: 40px; font-weight: 600;">Eso es todo.</p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55;">Treinta segundos para unirte. Lo demás pasa un pequeño paso a la vez.</p>
+<a class="btn btn-cream" href="#join" style="margin-top: 20px; align-self: flex-start;">Únete gratis</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="explore" style="position: relative; overflow: hidden; padding: 96px 0; scroll-margin-top: 90px;">
+<svg class="doodle float hide-sm" aria-hidden="true" style="right:6%;top:70px;width:52px;height:52px;--r:-6deg;"><use href="#d-book"/></svg>
+<svg class="doodle float hide-sm" aria-hidden="true" style="right:14%;top:130px;width:38px;height:38px;--r:12deg;animation-delay:-3s; color:#0F3040;"><use href="#d-mag"/></svg>
+<div class="wrap">
+<p class="eyebrow" style="margin: 0;"><i></i>Explora Adea</p>
+<h2 class="serif" style="margin: 10px 0 0; font-size: 44px; font-weight: 600;">Empieza <span class="hl">por donde quieras.</span></h2>
+<p style="margin: 12px 0 0; max-width: 560px; font-size: 17px; line-height: 1.6;">Nada aquí es requisito para otra cosa. Elige lo que encaje con donde estás ahora.</p>
+<div class="explore" style="margin-top: 40px;">
+<div role="tablist" aria-label="Partes de Adea" aria-orientation="vertical" data-tabs="explore" style="display: flex; flex-direction: column; gap: 4px;">
+<button type="button" role="tab" class="tab" id="t-ex-0" aria-controls="p-ex-0" aria-selected="true"><span>Comunidad</span></button>
+<button type="button" role="tab" class="tab" id="t-ex-1" aria-controls="p-ex-1" aria-selected="false" tabindex="-1"><span>Sesiones con mentores</span></button>
+<button type="button" role="tab" class="tab" id="t-ex-2" aria-controls="p-ex-2" aria-selected="false" tabindex="-1"><span>El espacio de trabajo</span></button>
+<button type="button" role="tab" class="tab" id="t-ex-3" aria-controls="p-ex-3" aria-selected="false" tabindex="-1"><span>Tutoriales</span></button>
+<button type="button" role="tab" class="tab" id="t-ex-4" aria-controls="p-ex-4" aria-selected="false" tabindex="-1"><span>Grupos de pares</span><span style="font-size: 11px; font-weight: 800; background: #FFCB56; padding: 3px 9px; border-radius: 999px;">Pronto</span></button>
+</div>
+<div>
+<div role="tabpanel" id="p-ex-0" aria-labelledby="t-ex-0" tabindex="0" class="card" style="padding: 36px; box-shadow: 0 14px 40px rgba(15,48,64,.07);">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Funciona todo el tiempo</p>
+<h3 class="serif" style="margin: 14px 0 0; font-size: 36px; font-weight: 600;">Comunidad</h3>
+<p style="margin: 10px 0 0; font-size: 18px; line-height: 1.6; max-width: 620px;">El lugar donde pasa todo lo demás: estudiantes que también están descubriendo cómo investigar.</p>
+<ul style="list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid rgba(15,48,64,.12);">
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Haz las preguntas que crees que son "demasiado básicas". Todos fuimos nuevos alguna vez.</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Comparte tus avances y recibe comentarios honestos y amables sobre tus ideas.</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Encuentra compañeros de estudio y de equipo que estén en tu misma etapa.</span></li>
+</ul>
+<p style="margin: 20px 0 0; font-size: 14px; font-weight: 700;">Gratis · abierto a cualquier estudiante de secundaria</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;"><a class="btn btn-dark" href="#join">Únete a la comunidad</a><a class="btn btn-line" href="#building">Cómo la mantenemos segura</a></div>
+</div>
+<div role="tabpanel" id="p-ex-1" aria-labelledby="t-ex-1" tabindex="0" class="card" hidden style="padding: 36px; box-shadow: 0 14px 40px rgba(15,48,64,.07);">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Periódicas</p>
+<h3 class="serif" style="margin: 14px 0 0; font-size: 36px; font-weight: 600;">Sesiones con mentores</h3>
+<p style="margin: 10px 0 0; font-size: 18px; line-height: 1.6; max-width: 620px;">Sesiones dirigidas por investigadores voluntarios que han estado exactamente donde tú estás.</p>
+<ul style="list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid rgba(15,48,64,.12);">
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Solo sesiones en grupo, nunca mensajes privados uno a uno.</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Trae una pregunta real de tu propio proyecto.</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Mentores verificados y un código de conducta claro.</span></li>
+</ul>
+<p style="margin: 20px 0 0; font-size: 14px; font-weight: 700;">Gratis · abierto a todos los miembros</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;"><a class="btn btn-dark" href="#join">Recibe un aviso</a><a class="btn btn-line" href="#building">Sé mentor voluntario</a></div>
+</div>
+<div role="tabpanel" id="p-ex-2" aria-labelledby="t-ex-2" tabindex="0" class="card" hidden style="padding: 36px; box-shadow: 0 14px 40px rgba(15,48,64,.07);">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;"><span class="dot" style="width: 8px; height: 8px; background: #FFCB56;"></span>En desarrollo</p>
+<h3 class="serif" style="margin: 14px 0 0; font-size: 36px; font-weight: 600;">El espacio de trabajo</h3>
+<p style="margin: 10px 0 0; font-size: 18px; line-height: 1.6; max-width: 620px;">Un lugar tranquilo para tu proyecto, para que nada se pierda entre sesiones.</p>
+<ul style="list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid rgba(15,48,64,.12);">
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Una hoja de ruta desde la pregunta hasta pulir tu trabajo, a la que puedes volver cuando quieras.</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Una bitácora de investigación para "lo que intenté y lo que pasó".</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Fuentes, citas y un asistente que conoce tu proyecto, en un solo lugar.</span></li>
+</ul>
+<p style="margin: 20px 0 0; font-size: 14px; font-weight: 700;">Gratis · los miembros fundadores lo prueban primero</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;"><a class="btn btn-dark" href="#join">Obtén acceso anticipado</a><a class="btn btn-line" href="#building">Mira lo que estamos construyendo</a></div>
+</div>
+<div role="tabpanel" id="p-ex-3" aria-labelledby="t-ex-3" tabindex="0" class="card" hidden style="padding: 36px; box-shadow: 0 14px 40px rgba(15,48,64,.07);">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Biblioteca en crecimiento</p>
+<h3 class="serif" style="margin: 14px 0 0; font-size: 36px; font-weight: 600;">Tutoriales</h3>
+<p style="margin: 10px 0 0; font-size: 18px; line-height: 1.6; max-width: 620px;">Tutoriales escritos y en video, cortos y amigables, para cada paso de tu investigación.</p>
+<ul style="list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid rgba(15,48,64,.12);">
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Cómo escribirle a un profesor que no conoces</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Cómo organizar tus fuentes</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Citas APA en 5 minutos</span></li>
+</ul>
+<p style="margin: 20px 0 0; font-size: 14px; font-weight: 700;">Gratis · no necesitas cuenta</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;"><a class="btn btn-dark" href="#join">Únete para recibir tutoriales nuevos</a><a class="btn btn-line" href="#building">Explora más tutoriales</a></div>
+</div>
+<div role="tabpanel" id="p-ex-4" aria-labelledby="t-ex-4" tabindex="0" class="card" hidden style="padding: 36px; box-shadow: 0 14px 40px rgba(15,48,64,.07);">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700;"><span class="dot" style="width: 8px; height: 8px; background: #FFCB56;"></span>Muy pronto</p>
+<h3 class="serif" style="margin: 14px 0 0; font-size: 36px; font-weight: 600;">Grupos de pares</h3>
+<p style="margin: 10px 0 0; font-size: 18px; line-height: 1.6; max-width: 620px;">Grupos pequeños de estudiantes organizados por etapa de investigación, no solo por tema.</p>
+<ul style="list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid rgba(15,48,64,.12);">
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Todos están trabajando en el mismo tipo de siguiente paso.</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Reuniones periódicas para que no te estanques a mitad de camino.</span></li>
+<li style="display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(15,48,64,.12); font-size: 16px; line-height: 1.5;"><span aria-hidden="true" style="color: #3B6BCF; font-weight: 800;">—</span><span>Los miembros fundadores nos ayudan a diseñar cómo funcionan los grupos.</span></li>
+</ul>
+<p style="margin: 20px 0 0; font-size: 14px; font-weight: 700;">Gratis · llega primero a los miembros fundadores</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;"><a class="btn btn-dark" href="#join">Únete a la lista de espera</a><a class="btn btn-line" href="#building">Lo que estamos construyendo</a></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="team" style="padding: 96px 0; background: #FFFDF8; border-top: 1px solid rgba(15,48,64,.12); border-bottom: 1px solid rgba(15,48,64,.12); scroll-margin-top: 90px;">
+<div class="wrap">
+<p class="eyebrow" style="margin: 0;"><i></i>Organización</p>
+<h2 class="serif" style="margin: 10px 0 0; font-size: 44px; font-weight: 600;">Cómo funciona <span class="hl">Adea.</span></h2>
+<p style="margin: 12px 0 0; max-width: 600px; font-size: 17px; line-height: 1.6;">Adea la dirigen estudiantes, para estudiantes, junto con investigadores voluntarios que recuerdan lo que se sentía empezar. Algunos de estos roles están abiertos ahora mismo.</p>
+<div class="org" style="margin-top: 40px;">
+<div class="card" style="padding: 26px; background: #FFF4DE;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;"><span class="dot" style="width: 8px; height: 8px; margin-right: 8px; background: #0F3040;"></span>Equipo fundador</p></div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6;">Define el rumbo de Adea, mantiene todo gratis y se asegura de que cada parte de la comunidad siga siendo segura y acogedora.</p></div>
+<div class="card" style="padding: 26px; background: #FFF4DE;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;"><span class="dot" style="width: 8px; height: 8px; margin-right: 8px; background: #3B6BCF;"></span>Guías de la comunidad</p><span style="font-size: 11px; font-weight: 800; background: #B4E1EB; padding: 4px 10px; border-radius: 999px; white-space: nowrap;">Buscamos personas</span></div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6;">Estudiantes que dan la bienvenida a los nuevos miembros, mantienen las conversaciones amables y ayudan a cada persona a encontrar su siguiente paso.</p></div>
+<div class="card" style="padding: 26px; background: #FFF4DE;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;"><span class="dot" style="width: 8px; height: 8px; margin-right: 8px; background: #4274D9;"></span>Mentores voluntarios</p><span style="font-size: 11px; font-weight: 800; background: #B4E1EB; padding: 4px 10px; border-radius: 999px; white-space: nowrap;">Buscamos personas</span></div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6;">Investigadores que dirigen sesiones grupales cortas y dejan comentarios dentro del espacio de trabajo, nunca por mensajes privados.</p></div>
+<div class="card" style="padding: 26px; background: #FFF4DE;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;"><span class="dot" style="width: 8px; height: 8px; margin-right: 8px; background: #FFCB56;"></span>Creadores de tutoriales</p></div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6;">Crean los tutoriales escritos y en video de la biblioteca gratuita, una habilidad de investigación a la vez.</p></div>
+<div class="card" style="padding: 26px; background: #FFF4DE;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;"><span class="dot" style="width: 8px; height: 8px; margin-right: 8px; background: #B4E1EB;"></span>Divulgación y contenido</p></div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6;">Comparten Adea con los estudiantes que más lo necesitan y cuentan las historias de quienes empiezan su primer proyecto.</p></div>
+<div class="card" style="padding: 26px; background: #FFF4DE;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;"><p style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;"><span class="dot" style="width: 8px; height: 8px; margin-right: 8px; background: #3B6BCF;"></span>Embajadores</p><span style="font-size: 11px; font-weight: 800; background: #B4E1EB; padding: 4px 10px; border-radius: 999px; white-space: nowrap;">Buscamos personas</span></div><p style="margin: 14px 0 0; font-size: 15px; line-height: 1.6;">Miembros que llevan Adea a sus colegios, clubes y amigos, y le abren la puerta al siguiente estudiante curioso.</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 0 40px;">
+<div class="wrap">
+<p class="eyebrow" style="margin: 0;"><i></i>Cualquier campo, cualquier pregunta</p>
+<h2 class="serif" style="margin: 10px 0 0; font-size: 44px; font-weight: 600;">Empieza en <span class="hl">cualquier campo.</span></h2>
+</div>
+<p class="sr-only">Los campos de investigación incluyen neurociencia, ciencias del clima, robótica, economía, psicología, salud pública, ciencias de la computación, historia, lingüística, biología marina, educación, accesibilidad, química y planificación urbana.</p>
+<div class="marquee" aria-hidden="true" style="margin-top: 36px;">
+<div class="track" id="track">
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Neurociencia</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Ciencias del clima</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Robótica</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Economía</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Psicología</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Salud pública</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Ciencias de la computación</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Historia</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Lingüística</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Biología marina</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Educación</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Accesibilidad</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Química</span>
+<span class="card" style="padding: 14px 22px; border-radius: 999px; font-weight: 700; font-size: 16px; white-space: nowrap;">Planificación urbana</span>
+</div>
+</div>
+<div class="wrap" style="margin-top: 56px;">
+<div class="card" style="padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
+<div style="max-width: 640px;"><h3 class="serif" style="margin: 0; font-size: 28px; font-weight: 600;">Haz una alianza con Adea</h3><p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6;">¿Diriges un club escolar, un programa de investigación o una organización estudiantil? Nos encantaría construir algo gratuito juntos. Cuéntanos un poco sobre ti y te escribiremos.</p></div>
+<a class="btn btn-line" href="mailto:adearesearch@gmail.com">Sé nuestro aliado →</a>
+</div>
+</div>
+</section>
+
+<section id="building" style="padding: 96px 0; scroll-margin-top: 90px;">
+<div class="wrap">
+<div class="flag" style="align-items: end;">
+<div><p class="eyebrow" style="margin: 0;"><i></i>Lo que estamos construyendo</p><h2 class="serif" style="margin: 10px 0 0; font-size: 52px; line-height: 1.05; font-weight: 700;">Tres cosas,<br><span class="hl">hechas para durar.</span></h2></div>
+<div>
+<p style="margin: 0 0 16px; font-size: 16px; line-height: 1.6;">Cada una es gratis, abierta a cualquier estudiante y pensada para dejarte algo real: una pregunta, un plan, un trabajo terminado.</p>
+<div role="tablist" aria-label="Lo que estamos construyendo" data-tabs="flag">
+<button type="button" role="tab" class="ftab" id="t-fl-0" aria-controls="p-fl-0" aria-selected="true"><span style="font-size: 13px; font-weight: 800;">01</span><span class="ft serif" style="font-size: 20px; font-weight: 600;">La biblioteca de tutoriales</span><span style="font-size: 13px;">Recurso</span></button>
+<button type="button" role="tab" class="ftab" id="t-fl-1" aria-controls="p-fl-1" aria-selected="false" tabindex="-1"><span style="font-size: 13px; font-weight: 800;">02</span><span class="ft serif" style="font-size: 20px; font-weight: 600;">Sesiones con mentores</span><span style="font-size: 13px;">Serie</span></button>
+<button type="button" role="tab" class="ftab" id="t-fl-2" aria-controls="p-fl-2" aria-selected="false" tabindex="-1"><span style="font-size: 13px; font-weight: 800;">03</span><span class="ft serif" style="font-size: 20px; font-weight: 600;">La cohorte fundadora</span><span style="font-size: 13px;">Cohorte</span></button>
+</div>
+</div>
+</div>
+
+<div role="tabpanel" id="p-fl-0" aria-labelledby="t-fl-0" tabindex="0" class="panel">
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; opacity: .85;"><span>Recurso · siempre creciendo</span><span>01 / 03</span></div>
+<h3 class="serif" style="margin: 28px 0 0; font-size: 44px; font-weight: 500; line-height: 1.05;">La biblioteca de tutoriales</h3>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; max-width: 520px;">Una biblioteca gratuita de tutoriales escritos y en video, cortos y amigables, para cada etapa de la investigación, desde encontrar una pregunta hasta escribirle a un profesor. Mira uno cada vez que necesites una mano.</p>
+<div class="facts">
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">$0</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Costo</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">6</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Etapas cubiertas</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">Escritos + video</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Formato</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">Abierto</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">No necesitas cuenta</p></div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;"><a class="btn btn-cream" href="#join">Explora más tutoriales</a></div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 340px;">
+<div style="position: absolute; left: 14%; top: 26px; width: 62%; height: 270px; background: #B4E1EB; border-radius: 16px; transform: rotate(-6deg);"></div>
+<div style="position: absolute; left: 22%; top: 10px; width: 62%; height: 290px; background: #FFF4DE; color: #0F3040; border-radius: 16px; transform: rotate(3deg); padding: 26px; box-shadow: 0 20px 40px rgba(0,0,0,.25);">
+<span style="position: absolute; right: -14px; top: -10px; width: 86px; height: 22px; background: #FFCB56; opacity: .9; transform: rotate(28deg);"></span>
+<img src="/adea-logo.png" alt="" style="width: 34px;">
+<p class="serif" style="margin: 14px 0 0; font-size: 24px; font-weight: 600; line-height: 1.1;">Tutoriales</p>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5;">Tutoriales escritos y en video</p>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Cómo escribirle a un profesor que no conoces</div>
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Cómo organizar tus fuentes</div>
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Citas APA en 5 minutos</div>
+</div>
+</div>
+</div>
+</div>
+
+<div role="tabpanel" id="p-fl-1" aria-labelledby="t-fl-1" tabindex="0" class="panel" hidden>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; opacity: .85;"><span>Serie · sesiones grupales</span><span>02 / 03</span></div>
+<h3 class="serif" style="margin: 28px 0 0; font-size: 44px; font-weight: 500; line-height: 1.05;">Sesiones con mentores</h3>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; max-width: 520px;">Sesiones grupales periódicas con investigadores voluntarios que recuerdan lo que se sentía empezar. Trae una pregunta real de tu proyecto y llévate un siguiente paso.</p>
+<div class="facts">
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">$0</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Costo</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">Grupal</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Formato, nunca mensajes privados 1:1</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">Verificados</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Todos los mentores</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">Cualquier campo</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Temas</p></div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;"><a class="btn btn-cream" href="#join">Recibe un aviso</a></div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 340px;">
+<div style="position: absolute; left: 14%; top: 26px; width: 62%; height: 270px; background: #B4E1EB; border-radius: 16px; transform: rotate(-6deg);"></div>
+<div style="position: absolute; left: 22%; top: 10px; width: 62%; height: 290px; background: #FFF4DE; color: #0F3040; border-radius: 16px; transform: rotate(3deg); padding: 26px; box-shadow: 0 20px 40px rgba(0,0,0,.25);">
+<span style="position: absolute; right: -14px; top: -10px; width: 86px; height: 22px; background: #FFCB56; opacity: .9; transform: rotate(28deg);"></span>
+<img src="/adea-logo.png" alt="" style="width: 34px;">
+<p class="serif" style="margin: 14px 0 0; font-size: 24px; font-weight: 600; line-height: 1.1;">Sesión con mentores</p>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5;">Sesión grupal · abierta a tu comunidad</p>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Trae una pregunta</div>
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Escucha cómo empezaron otros</div>
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Llévate un siguiente paso</div>
+</div>
+</div>
+</div>
+</div>
+
+<div role="tabpanel" id="p-fl-2" aria-labelledby="t-fl-2" tabindex="0" class="panel" hidden>
+<div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; opacity: .85;"><span>Cohorte · 2026/27</span><span>03 / 03</span></div>
+<h3 class="serif" style="margin: 28px 0 0; font-size: 44px; font-weight: 500; line-height: 1.05;">La cohorte fundadora</h3>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.65; max-width: 520px;">El primer grupo de miembros que construye Adea con nosotros. Prueba el espacio de trabajo antes que nadie, ayuda a diseñar los grupos de pares y define en qué se convierte la comunidad.</p>
+<div class="facts">
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">$0</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Costo</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">Anticipado</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Acceso al espacio de trabajo</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">Real</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Voz en lo que construimos</p></div>
+<div><p class="serif" style="margin: 0; font-size: 24px; font-weight: 600;">Abierto</p><p style="margin: 4px 0 0; font-size: 13px; opacity: .85;">Inscripción siempre abierta</p></div>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;"><a class="btn btn-cream" href="https://forms.gle/CBrb6Z6zSfdsYG9x8" target="_blank" rel="noopener">Únete como miembro fundador</a></div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 340px;">
+<div style="position: absolute; left: 14%; top: 26px; width: 62%; height: 270px; background: #B4E1EB; border-radius: 16px; transform: rotate(-6deg);"></div>
+<div style="position: absolute; left: 22%; top: 10px; width: 62%; height: 290px; background: #FFF4DE; color: #0F3040; border-radius: 16px; transform: rotate(3deg); padding: 26px; box-shadow: 0 20px 40px rgba(0,0,0,.25);">
+<span style="position: absolute; right: -14px; top: -10px; width: 86px; height: 22px; background: #FFCB56; opacity: .9; transform: rotate(28deg);"></span>
+<img src="/adea-logo.png" alt="" style="width: 34px;">
+<p class="serif" style="margin: 14px 0 0; font-size: 24px; font-weight: 600; line-height: 1.1;">Cohorte fundadora</p>
+<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.5;">Construye Adea con nosotros</p>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Prueba primero el espacio de trabajo</div>
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Ayuda a diseñar los grupos de pares</div>
+<div style="display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600;"><span class="dot" style="width: 8px; height: 8px; background: #3B6BCF;"></span>Dale forma a la comunidad</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="join" style="position: relative; overflow: hidden; padding: 96px 0 104px; border-top: 1px solid rgba(15,48,64,.14); scroll-margin-top: 90px;">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap;">
+<div style="flex: 1 1 520px; min-width: 0;">
+<p class="eyebrow" style="margin: 0;"><i></i>Únete a la comunidad</p>
+<h2 class="serif h1" style="margin: 14px 0 0; font-size: 64px; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em;">¿Te animas a empezar tu<br>primer <span class="hl">proyecto?</span></h2>
+<p style="margin: 20px 0 0; max-width: 560px; font-size: 18px; line-height: 1.6;">Únete a Adea gratis. Encuentra a tu gente, haz las preguntas que crees que son demasiado básicas y avanza en tu investigación un pequeño paso a la vez.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px;">
+<a class="btn btn-dark" href="https://forms.gle/Mxyf3WSvMfv4j68k7" target="_blank" rel="noopener">Únete a Adea <span aria-hidden="true">→</span></a>
+<a class="btn btn-line" href="#explore">Explora la comunidad</a>
+</div>
+</div>
+<div aria-hidden="true" style="position: relative; flex: 0 1 380px; height: 340px; margin: 0 auto;">
+<div style="position: absolute; left: 50%; top: 50%; width: 290px; height: 290px; margin: -145px 0 0 -145px; border-radius: 50%; background: #B4E1EB; opacity: .45;"></div>
+<img class="cat" src="/cats/cat-cheer.png" alt="El gato mascota de Adea celebrando" width="200" height="261" style="position:absolute;left:50%;top:50%;width:200px;height:auto;margin:-132px 0 0 -100px;">
+<svg class="doodle wig" aria-hidden="true" style="left:4%;top:4%;width:34px;height:34px; color:#E0A800;"><use href="#d-spark"/></svg>
+<svg class="doodle float" aria-hidden="true" style="right:2%;top:10%;width:48px;height:48px;--r:14deg;"><use href="#d-flask"/></svg>
+<svg class="doodle float" aria-hidden="true" style="left:0;bottom:22%;width:34px;height:34px;--r:-10deg;animation-delay:-2s; color:#E06C8A;"><use href="#d-heart"/></svg>
+<svg class="doodle spin" aria-hidden="true" style="right:6%;bottom:6%;width:52px;height:52px; color:#0F3040;"><use href="#d-atom"/></svg>
+<svg class="doodle float" aria-hidden="true" style="left:16%;bottom:0;width:38px;height:38px;--r:-4deg;animation-delay:-1s;"><use href="#d-pencil"/></svg>
+<svg class="doodle float" aria-hidden="true" style="right:24%;top:-4px;width:34px;height:34px;--r:8deg;animation-delay:-3s;"><use href="#d-q"/></svg>
+<p class="hand" style="position: absolute; left: 0; bottom: -18px; margin: 0; font-size: 24px; transform: rotate(-5deg); color: #3B6BCF;">psst, tú puedes ♡</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid rgba(15,48,64,.14); padding: 64px 0 32px; background: #FFFDF8;">
+<div class="wrap">
+<div class="foot">
+<div>
+<div style="display: flex; align-items: center; gap: 10px;"><img src="/adea-logo.png" alt="" width="32" height="34" style="width: 32px; height: 34px; object-fit: contain;"><span class="serif" style="font-size: 22px; font-weight: 600;">Adea</span></div>
+<p style="margin: 16px 0 0; max-width: 360px; font-size: 14px; line-height: 1.65;">Un espacio gratuito, centrado en la comunidad, para estudiantes de secundaria que quieren empezar a investigar, o volver a empezar. Creado por estudiantes, para estudiantes.</p>
+<p style="margin: 14px 0 0; font-size: 14px;"><a href="mailto:adearesearch@gmail.com" style="color: #3B6BCF;">adearesearch@gmail.com</a></p>
+</div>
+<div><p style="margin: 0 0 14px; font-size: 13px; font-weight: 800;">Explorar</p><div style="display: flex; flex-direction: column; gap: 10px;"><a href="#team">Nosotros</a><a href="#community">Comunidad</a><a href="#how">Cómo funciona</a><a href="#building">Lo que estamos construyendo</a></div></div>
+<div><p style="margin: 0 0 14px; font-size: 13px; font-weight: 800;">Recursos</p><div style="display: flex; flex-direction: column; gap: 10px;"><a href="#building">Tutoriales</a><a href="#explore">Sesiones con mentores</a><a href="#explore">El espacio de trabajo</a><a href="#explore">Grupos de pares (pronto)</a></div></div>
+<div><p style="margin: 0 0 14px; font-size: 13px; font-weight: 800;">Participa</p><div style="display: flex; flex-direction: column; gap: 10px;"><a href="https://forms.gle/Mxyf3WSvMfv4j68k7" target="_blank" rel="noopener">Únete a Adea</a><a href="#team">Sé mentor voluntario</a><a href="#team">Sé embajador</a><a href="mailto:adearesearch@gmail.com">Haz una alianza con nosotros</a></div></div>
+</div>
+<p class="serif" style="margin: 56px 0 0; text-align: center; font-size: 24px; font-style: italic;">"Investigar no es difícil. Solo es nuevo."</p>
+<div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(15,48,64,.12); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 13px;">
+<span>© 2026 Adea. Todos los derechos reservados.</span>
+<span style="display: flex; gap: 18px; flex-wrap: wrap;"><a href="https://www.linkedin.com/in/adea-research-80b11744a/" target="_blank" rel="noopener">LinkedIn</a><a href="/es/terms">Términos</a><a href="/es/privacy">Privacidad</a><a href="/es/cookies">Cookies</a><a href="/es/code-of-conduct">Código de conducta</a></span>
+</div>
+</div>
+</footer>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Rotating highlighted word in the hero
+  var words = ['nuevo.', 'una pregunta.', 'un primer paso.'], w = 0, el = document.getElementById('word');
+  if (!reduce && el) setInterval(function () { w = (w + 1) % words.length; el.textContent = words[w]; }, 2600);
+
+  // Draw hand-made underlines when they scroll into view
+  var scribbles = document.querySelectorAll('.scribble');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .6 });
+    scribbles.forEach(function (n) { io.observe(n); });
+  } else { scribbles.forEach(function (n) { n.classList.add('in'); }); }
+
+  document.querySelectorAll('.nav-menu a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+
+  // Seamless marquee: duplicate the list once
+  var track = document.getElementById('track');
+  if (track) Array.prototype.slice.call(track.children).forEach(function (n) { track.appendChild(n.cloneNode(true)); });
+
+  // Accessible, click-only tabs (arrow keys move between tabs)
+  document.querySelectorAll('[data-tabs]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, to = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') to = (i + 1) % n;
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') to = (i - 1 + n) % n;
+        else if (k === 'Home') to = 0; else if (k === 'End') to = n - 1;
+        if (to !== null) { e.preventDefault(); select(to, true); }
+      });
+    });
+  });
+})();
+</script>
+<script src="/cookie-notice.js" defer></script>
+<script>
+document.querySelectorAll('.lang a[hreflang]').forEach(function (a) {
+  a.addEventListener('click', function () { if (location.hash) a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+});
+</script>
+</body>
+</html>
