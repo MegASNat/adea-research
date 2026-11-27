@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in · Adea</title>
+<meta name="description" content="Sign in to your free Adea space: tutorials and resources for students starting research.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/adea-logo.png" alt=""><span>Adea</span></a>
+    <a class="btn line" href="/" style="min-height:42px;padding:0 16px;font-size:14px">← Back to Adea</a>
+  </div>
+</header>
+<main class="wrap">
+<section class="view">
+  <div class="auth">
+    <div>
+      <p class="hand" style="margin:0;font-size:28px">welcome (back)!</p>
+      <h1 id="authTitle" style="font-size:clamp(36px,5vw,54px);font-weight:700">Sign in to your Adea space</h1>
+      <p style="margin:14px 0 0;max-width:44ch">Your tutorials and resources, all in one place. Free, always.</p>
+      <img class="cat bob" src="/cats/cat-writing.png" alt="" style="width:200px;margin-top:20px">
+    </div>
+    <div class="panel">
+      <div id="mainForm">
+        <button class="btn google" id="gBtn" type="button">
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          Continue with Google
+        </button>
+        <div class="or">or use any email</div>
+        <form id="authForm" novalidate>
+          <div id="nameRow" hidden><label for="fName">Your first name</label><input type="text" id="fName" autocomplete="given-name" placeholder="e.g. Sofia"></div>
+          <label for="fEmail">Email</label>
+          <input type="email" id="fEmail" autocomplete="email" placeholder="you@gmail.com">
+          <p class="hint">Gmail, Outlook, Hotmail, Yahoo, iCloud or any other email works.</p>
+          <div id="passRow"><label for="fPass">Password</label>
+          <input type="password" id="fPass" autocomplete="current-password" placeholder="At least 8 characters"></div>
+          <p class="err" id="err" role="alert" hidden></p>
+          <p class="ok" id="ok" role="status" hidden></p>
+          <button class="btn dark" type="submit" id="submitBtn" style="width:100%;margin-top:18px">Sign in</button>
+        </form>
+        <p style="margin:12px 0 0;text-align:center"><button class="linkbtn" id="forgotBtn" type="button">Forgot your password?</button></p>
+        <p style="margin:10px 0 0;font-size:14px;text-align:center"><span id="modeQ">New to Adea?</span> <button class="linkbtn" id="modeBtn" type="button">Create a free account</button></p>
+      </div>
+      <form id="resetForm" hidden novalidate>
+        <h2 style="font-size:24px">Choose a new password</h2>
+        <label for="fNew">New password</label>
+        <input type="password" id="fNew" autocomplete="new-password" placeholder="At least 8 characters">
+        <p class="err" id="err2" role="alert" hidden></p>
+        <button class="btn dark" type="submit" style="width:100%;margin-top:18px">Save new password</button>
+      </form>
+      <div class="notice"><span aria-hidden="true" style="font-size:20px">🏫</span><div><b>Using your school email?</b>It works, but we suggest a personal email. Some schools block outside sites or close accounts when you graduate, and you could lose access to your Adea space.</div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script src="/auth.js"></script>
+<script>
+(function () {
+  var sb = window.ADEA_SB, creating = false, forgot = false;
+  function $(id) { return document.getElementById(id); }
+  function say(el, msg) { $('err').hidden = $('ok').hidden = true; if (msg) { $(el).textContent = msg; $(el).hidden = false; } }
+  var recovering = location.hash === '#reset';
+
+  sb.auth.onAuthStateChange(function (event) {
+    if (event === 'PASSWORD_RECOVERY') { recovering = true; $('mainForm').hidden = true; $('resetForm').hidden = false; }
+  });
+  sb.auth.getSession().then(function (r) {
+    if (r.data.session && !recovering) location.replace('/space');
+  });
+
+  function setMode() {
+    $('nameRow').hidden = !creating; $('passRow').hidden = forgot;
+    $('authTitle').textContent = forgot ? 'Reset your password' : creating ? 'Make your free Adea account' : 'Sign in to your Adea space';
+    $('submitBtn').textContent = forgot ? 'Email me a reset link' : creating ? 'Create my account' : 'Sign in';
+    $('modeQ').textContent = creating ? 'Already a member?' : 'New to Adea?';
+    $('modeBtn').textContent = creating ? 'Sign in instead' : 'Create a free account';
+    $('fPass').autocomplete = creating ? 'new-password' : 'current-password';
+    $('forgotBtn').textContent = forgot ? 'Back to sign in' : 'Forgot your password?';
+    say();
+  }
+  $('modeBtn').onclick = function () { creating = !creating; forgot = false; setMode(); };
+  $('forgotBtn').onclick = function () { forgot = !forgot; creating = false; setMode(); };
+
+  $('gBtn').onclick = function () {
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/space' } })
+      .then(function (r) { if (r.error) say('err', 'Google sign-in isn\'t ready yet. Please use your email for now.'); });
+  };
+
+  $('authForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = $('fEmail').value.trim(), pw = $('fPass').value, nm = $('fName').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return say('err', 'Please enter a full email, like you@gmail.com.');
+    var btn = $('submitBtn'); btn.disabled = true;
+    function done() { btn.disabled = false; }
+    if (forgot) {
+      sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + '/signin#reset' }).then(function (r) {
+        done(); say(r.error ? 'err' : 'ok', r.error ? 'We couldn\'t send the email. Please try again in a few minutes.' : 'If that email has an account, a reset link is on its way. Check your spam folder too.');
+      });
+      return;
+    }
+    if (pw.length < 8) { done(); return say('err', 'Your password needs at least 8 characters.'); }
+    if (creating) {
+      if (!nm) { done(); return say('err', 'Tell us your first name so we know what to call you.'); }
+      sb.auth.signUp({ email: em, password: pw, options: { data: { first_name: nm }, emailRedirectTo: location.origin + '/space' } }).then(function (r) {
+        done();
+        if (r.error) return say('err', /registered|exists/i.test(r.error.message) ? 'That email already has an account. Try signing in.' : r.error.message);
+        if (r.data.session) location.replace('/space');
+        else say('ok', 'Almost there! We sent you an email to confirm your account. Check your spam folder too.');
+      });
+    } else {
+      sb.auth.signInWithPassword({ email: em, password: pw }).then(function (r) {
+        done();
+        if (r.error) return say('err', /confirm/i.test(r.error.message) ? 'Please confirm your email first. Check your inbox and spam folder.' : 'That email and password don\'t match. Try again or reset your password.');
+        location.replace('/space');
+      });
+    }
+  });
+
+  $('resetForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = $('fNew').value;
+    if (pw.length < 8) { $('err2').textContent = 'Your password needs at least 8 characters.'; $('err2').hidden = false; return; }
+    sb.auth.updateUser({ password: pw }).then(function (r) {
+      if (r.error) { $('err2').textContent = 'That link may have expired. Please ask for a new one.'; $('err2').hidden = false; return; }
+      location.replace('/space');
+    });
+  });
+  if (location.hash === '#signup') { creating = true; setMode(); }
+})();
+</script>
+</body>
+</html>

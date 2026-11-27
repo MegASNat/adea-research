@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My space · Adea</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="bar" style="position:relative">
+    <a class="brand" href="/"><img src="/adea-logo.png" alt=""><span>Adea</span></a>
+    <span id="inBtns" hidden>
+      <button class="who" id="who" aria-expanded="false" aria-haspopup="true"><span class="avatar" id="av">A</span><span id="whoName" class="hide-sm"></span> ▾</button>
+      <div class="menu" id="menu" hidden>
+        <p id="menuMail"></p>
+        <button data-go="home">My space</button>
+        <button data-go="tutorials">Tutorials</button>
+        <button data-go="resources">Resources</button>
+        <button id="signout">Sign out</button>
+      </div>
+    </span>
+  </div>
+</header>
+<main class="wrap">
+<div class="loading" id="loading">one sec…</div>
+<section class="view" id="v-home" hidden>
+  <div class="hi">
+    <img class="cat bob" src="/cats/cat-excited.png" alt="" style="width:120px">
+    <div style="flex:1 1 300px;min-width:0">
+      <p class="hand" style="margin:0;font-size:26px" id="greetSmall">good to see you</p>
+      <h1>Hi, <span id="greetName">Meg</span>!</h1>
+      <p style="margin:8px 0 0;color:var(--muted)">Where would you like to start today? Pick whatever you're curious about. There's no right order.</p>
+    </div>
+  </div>
+  <div class="doors">
+    <a class="door d1" href="#tutorials"><p class="hand" style="margin:0;font-size:24px;color:#0F3040">learn a step</p><h2>Tutorials</h2><p>Short written and video tutorials for every stage, from your first question to your citations.</p><span class="go">Open tutorials →</span><img class="cat" src="/cats/cat-reading.png" alt=""></a>
+    <a class="door d2" href="#resources"><p class="hand" style="margin:0;font-size:24px;color:var(--ink)">grab a tool</p><h2>Resources</h2><p>Free places to find papers, handy tools and templates to keep your project organized.</p><span class="go">Open resources →</span><img class="cat" src="/cats/cat-thinking.png" alt=""></a>
+  </div>
+  <div class="strip"><span>📣 The 30-Day Research Sprint runs November 22 to December 22.</span><a href="/offers#sprint">See the Sprint →</a></div>
+</section>
+
+<section class="view" id="v-tutorials" hidden>
+  <p class="crumbs"><a href="#home">My space</a> / Tutorials</p>
+  <h1 style="font-size:clamp(34px,5vw,52px);margin-top:6px">Tutorials</h1>
+  <div class="feel">
+    <div>
+      <h3 style="font-size:24px">What's going on with your research?</h3>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:15px">Tap the one that sounds like you.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div aria-live="polite">
+      <div class="catrow"><img class="cat bob" id="feelcat" src="/cats/cat-wondering.png" alt="" style="width:110px;flex:none"><div class="bubble" id="bubble">Pick whatever sounds like you. There's no wrong answer.</div></div>
+      <div class="picks" id="picks"></div>
+    </div>
+  </div>
+  <div class="shelfhead">
+    <div><p class="hand" style="margin:0;font-size:24px">or just browse</p><h2>All tutorials</h2></div>
+    <button class="btn surprise" id="surprise" type="button">🎲 Surprise me</button>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section class="view" id="v-resources" hidden>
+  <p class="crumbs"><a href="#home">My space</a> / Resources</p>
+  <div class="hi" style="margin-top:6px">
+    <div style="flex:1 1 300px;min-width:0"><h1 style="font-size:clamp(34px,5vw,52px)">Resources</h1><p style="margin:8px 0 0;color:var(--muted)">Free tools to help you find, organize and share your research.</p></div>
+    <img class="cat bob" src="/cats/cat-thinking.png" alt="" style="width:110px">
+  </div>
+  <div class="rgrid">
+    <div class="rbox"><h3>Find real research</h3><ul>
+      <li><a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a><span>Search papers from every field.</span></li>
+      <li><a href="https://core.ac.uk" target="_blank" rel="noopener">CORE</a><span>Millions of free, open papers.</span></li>
+      <li><a href="https://doaj.org" target="_blank" rel="noopener">DOAJ</a><span>Free journals you can read in full.</span></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a><span>Health and biology research.</span></li></ul></div>
+    <div class="rbox"><h3>Keep things organized</h3><ul>
+      <li><a href="https://www.zotero.org" target="_blank" rel="noopener">Zotero</a><span>Saves your sources and makes citations.</span></li>
+      <li><a href="#resources">Source tracker template</a><span>A simple sheet for what you read. (Adea, coming soon)</span></li>
+      <li><a href="#resources">Research question worksheet</a><span>Shrink a big idea into a good question. (Adea, coming soon)</span></li></ul></div>
+    <div class="rbox"><h3>Collect and share</h3><ul>
+      <li><a href="https://forms.google.com" target="_blank" rel="noopener">Google Forms</a><span>Make a free survey in minutes.</span></li>
+      <li><a href="https://www.canva.com" target="_blank" rel="noopener">Canva</a><span>Posters and slides for your findings.</span></li>
+      <li><a href="#resources">Ask the community</a><span>Stuck? Someone has been there too.</span></li></ul></div>
+  </div>
+</section>
+</main>
+<dialog id="dlg"><div class="dlg"><div class="meta" id="dMeta"></div><h3 id="dTitle"></h3><p id="dDesc" style="margin:0;color:var(--muted)"></p>
+  <div class="notice" style="margin-top:18px"><span aria-hidden="true">💡</span><div>The first tutorials are being written now. This will open each one as soon as it's ready.</div></div>
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn dark" id="dOpen" type="button">Open tutorial</button><button class="btn line" id="dClose" type="button">Close</button></div></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script src="/auth.js"></script>
+<script>
+
+var STAGES=['Question','Sources','Method','Data','Write-up','Polish'];
+var T=[
+ {t:'Turn a curiosity into a research question',s:'Question',f:'Written',m:7,d:'From "I wonder why…" to something you can actually answer.'},
+ {t:'Is my question too big?',s:'Question',f:'Video',m:4,d:'A quick test to shrink a huge question into a doable one.'},
+ {t:'Finding sources without a library',s:'Sources',f:'Written',m:6,d:'Free places to find real research, and how to search them.'},
+ {t:'How to read a paper when you never have',s:'Sources',f:'Written',m:8,d:'Read three parts first. Skip the rest at the start.'},
+ {t:'Organizing your sources',s:'Sources',f:'Video',m:5,d:'One simple table that saves you hours later.'},
+ {t:'Picking a simple method',s:'Method',f:'Written',m:6,d:'Survey, interview, experiment or review: which fits you?'},
+ {t:'Making your first survey',s:'Data',f:'Video',m:6,d:'Questions that get honest answers, not guesses.'},
+ {t:'Writing a first draft without freezing',s:'Write-up',f:'Written',m:7,d:'Messy is the point. A plan for your first page.'},
+ {t:'APA citations in 5 minutes',s:'Polish',f:'Video',m:5,d:'The format, with real examples you can copy.'},
+ {t:'How to cold-email a professor',s:'Polish',f:'Written',m:6,d:'A short, kind email that people actually answer.'}
+];
+var F=[
+ {l:"I don't have an idea yet",c:'cat-thinking',say:'Totally normal. Every project starts as a small "huh, why?" Let\'s find yours.',p:[0,1]},
+ {l:"I'm drowning in sources",c:'cat-reading',say:"Breathe. You don't need to read everything, just the right few things.",p:[3,4,2]},
+ {l:"I'm scared to email a professor",c:'cat-writing',say:"They get emails like yours all the time, and many love helping students.",p:[9]},
+ {l:"I froze writing my draft",c:'cat-writing',say:"First drafts are supposed to be messy. Let's just get a page down.",p:[7]},
+ {l:"My citations are a mess",c:'cat-excited',say:"Five minutes and they'll look tidy. Let's fix them together.",p:[8,4]},
+ {l:"I don't know how to collect data",c:'cat-thinking',say:"Start simple. A small survey done well beats a huge one done never.",p:[5,6]}
+];
+function $(id){return document.getElementById(id)}
+function tags(x){return '<div class="meta"><span class="tag">'+x.s+'</span><span class="tag'+(x.f==='Video'?' v':'')+'">'+(x.f==='Video'?'▶ Video':'✎ Written')+' · '+x.m+' min</span></div>'}
+
+/* tutorial preview */
+function openT(i){var x=T[i];$('dMeta').innerHTML=tags(x).replace('<div class="meta">','').replace(/<\/div>$/,'');$('dTitle').textContent=x.t;$('dDesc').textContent=x.d;try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+$('dClose').onclick=$('dOpen').onclick=function(){$('dlg').close()};
+
+/* "what's going on" */
+F.forEach(function(f){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=f.l;b.setAttribute('aria-pressed','false');
+ b.onclick=function(){[].forEach.call($('chips').children,function(o){o.setAttribute('aria-pressed',o===b)});$('feelcat').src='/cats/'+f.c+'.png';$('bubble').textContent=f.say;
+  $('picks').innerHTML=f.p.map(function(k){return '<button type="button" class="tcard" data-i="'+k+'">'+tags(T[k])+'<h4>'+T[k].t+'</h4><p>'+T[k].d+'</p></button>'}).join('');
+  [].forEach.call($('picks').children,function(c){c.onclick=function(){openT(+c.dataset.i)}});};
+ $('chips').appendChild(b);});
+
+/* shelf */
+var flt='All';
+['All'].concat(STAGES,['Written','Video']).forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed',o==='All');
+ b.onclick=function(){flt=o;[].forEach.call($('filters').children,function(x){x.setAttribute('aria-pressed',x===b)});shelf()};$('filters').appendChild(b);});
+function shelf(){$('shelf').innerHTML='';T.forEach(function(x,i){if(flt!=='All'&&x.s!==flt&&x.f!==flt)return;var d=document.createElement('button');d.type='button';d.className='note'+(x.f==='Video'?' v':'');
+ d.innerHTML=tags(x)+'<h4>'+x.t+'</h4><p>'+x.d+'</p><span class="open">'+(x.f==='Video'?'Watch':'Read')+' →</span>';d.onclick=function(){openT(i)};$('shelf').appendChild(d);});}
+shelf();
+$('surprise').onclick=function(){openT(Math.floor(Math.random()*T.length))};
+
+
+/* auth + routing */
+var sb=window.ADEA_SB, user=null;
+function route(){if(!user)return;var v=(location.hash||'#home').slice(1);if(['home','tutorials','resources'].indexOf(v)<0)v='home';
+ $('loading').hidden=true;[].forEach.call(document.querySelectorAll('.view'),function(s){s.hidden=s.id!=='v-'+v});$('menu').hidden=true;window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+function show(u){user=u;var n=adeaName(u);$('inBtns').hidden=false;$('whoName').textContent=n;$('greetName').textContent=n;$('av').textContent=n.charAt(0).toUpperCase();$('menuMail').textContent='Signed in as '+u.email;
+ var h=new Date().getHours();$('greetSmall').textContent=h<12?'good morning':h<18?'good afternoon':'good evening';route();}
+[].forEach.call(document.querySelectorAll('.view'),function(s){s.hidden=true});
+sb.auth.getSession().then(function(r){if(r.data.session)show(r.data.session.user);else location.replace('/signin');});
+sb.auth.onAuthStateChange(function(ev,session){if(ev==='SIGNED_OUT')location.replace('/');else if(session&&!user)show(session.user);});
+$('who').onclick=function(){var m=$('menu');m.hidden=!m.hidden;this.setAttribute('aria-expanded',!m.hidden)};
+[].forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){location.hash=b.dataset.go}});
+$('signout').onclick=function(){sb.auth.signOut().then(function(){location.replace('/')})};
+document.addEventListener('click',function(e){if(!e.target.closest('#inBtns'))$('menu').hidden=true});
+</script>
+</body>
+</html>
