@@ -66,23 +66,23 @@
 </section>
 </main>
 <dialog id="dlg"><div class="dlg"><div class="meta" id="dMeta"></div><h3 id="dTitle"></h3><p id="dDesc" style="margin:0;color:var(--muted)"></p>
-  <div class="notice" style="margin-top:18px"><span aria-hidden="true">💡</span><div>The first tutorials are being written now. This will open each one as soon as it's ready.</div></div>
-  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn dark" id="dOpen" type="button">Open tutorial</button><button class="btn line" id="dClose" type="button">Close</button></div></div></dialog>
+  <div class="notice" style="margin-top:18px"><span aria-hidden="true">💡</span><div id="dNote"></div></div>
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><a class="btn dark" id="dOpen" href="#" target="_blank" rel="noopener">Access the tutorial →</a><button class="btn line" id="dClose" type="button">Close</button></div></div></dialog>
 
 <script>
 
 var STAGES=['Question','Sources','Method','Data','Write-up','Polish'];
 var T=[
- {t:'Turn a curiosity into a research question',s:'Question',f:'Written',m:7,d:'From "I wonder why…" to something you can actually answer.'},
+ {t:'How to turn something you\'re curious about into a real research question',u:'https://docs.google.com/document/d/15JYcUdMSZJdmIDqrfVWjk4uu8T_dkLOTcQGGOJm8aZc/view',s:'Question',f:'Written',m:7,d:'From "I wonder why…" to something you can actually answer.'},
  {t:'Is my question too big?',s:'Question',f:'Video',m:4,d:'A quick test to shrink a huge question into a doable one.'},
  {t:'Finding sources without a library',s:'Sources',f:'Written',m:6,d:'Free places to find real research, and how to search them.'},
- {t:'How to read a paper when you never have',s:'Sources',f:'Written',m:8,d:'Read three parts first. Skip the rest at the start.'},
+ {t:'How to read a research paper when you\'ve never read one',u:'https://docs.google.com/document/d/1oqAMvs4SDiZNIURDsI_d7FnhetqYVrC877BmUw9G56M/view',s:'Sources',f:'Written',m:8,d:'Read three parts first. Skip the rest at the start.'},
  {t:'Organizing your sources',s:'Sources',f:'Video',m:5,d:'One simple table that saves you hours later.'},
  {t:'Picking a simple method',s:'Method',f:'Written',m:6,d:'Survey, interview, experiment or review: which fits you?'},
  {t:'Making your first survey',s:'Data',f:'Video',m:6,d:'Questions that get honest answers, not guesses.'},
  {t:'Writing a first draft without freezing',s:'Write-up',f:'Written',m:7,d:'Messy is the point. A plan for your first page.'},
  {t:'APA citations in 5 minutes',s:'Polish',f:'Video',m:5,d:'The format, with real examples you can copy.'},
- {t:'How to cold-email a professor',s:'Polish',f:'Written',m:6,d:'A short, kind email that people actually answer.'}
+ {t:'How to cold email a professor as a high school student',u:'https://docs.google.com/document/d/1UEJ3ySqDPuop9FNoP7B5hp0fSVI2ZlvyPMPcQE7LJP0/view',s:'Polish',f:'Written',m:6,d:'A short, kind email that people actually answer.'}
 ];
 var F=[
  {l:"I don't have an idea yet",c:'cat-thinking',say:'Totally normal. Every project starts as a small "huh, why?" Let\'s find yours.',p:[0,1]},
@@ -93,11 +93,11 @@ var F=[
  {l:"I don't know how to collect data",c:'cat-thinking',say:"Start simple. A small survey done well beats a huge one done never.",p:[5,6]}
 ];
 function $(id){return document.getElementById(id)}
-function tags(x){return '<div class="meta"><span class="tag">'+x.s+'</span><span class="tag'+(x.f==='Video'?' v':'')+'">'+(x.f==='Video'?'▶ Video':'✎ Written')+' · '+x.m+' min</span></div>'}
+function tags(x){return '<div class="meta"><span class="tag">'+x.s+'</span><span class="tag'+(x.f==='Video'?' v':'')+'">'+(x.f==='Video'?'▶ Video':'✎ Written')+' · '+x.m+' min</span>'+(x.u?'<span class="tag" style="background:#FFCB56;color:#0F3040">✓ Ready to read</span>':'')+'</div>'}
 
 /* tutorial preview */
-function openT(i){var x=T[i];$('dMeta').innerHTML=tags(x).replace('<div class="meta">','').replace(/<\/div>$/,'');$('dTitle').textContent=x.t;$('dDesc').textContent=x.d;try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
-$('dClose').onclick=$('dOpen').onclick=function(){$('dlg').close()};
+function openT(i){var x=T[i];$('dMeta').innerHTML=tags(x).replace('<div class="meta">','').replace(/<\/div>$/,'');$('dTitle').textContent=x.t;$('dDesc').textContent=x.d;$('dNote').textContent=x.u?'Opens in Google Docs. Free, no sign-in needed.':"We're still polishing this tutorial for you. Check back soon!";$('dOpen').hidden=!x.u;if(x.u)$('dOpen').href=x.u;try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+$('dClose').onclick=function(){$('dlg').close()};$('dOpen').onclick=function(){setTimeout(function(){$('dlg').close()},100)};
 
 /* "what's going on" */
 F.forEach(function(f){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=f.l;b.setAttribute('aria-pressed','false');
@@ -110,7 +110,7 @@ F.forEach(function(f){var b=document.createElement('button');b.className='chip';
 var flt='All';
 ['All'].concat(STAGES,['Written','Video']).forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed',o==='All');
  b.onclick=function(){flt=o;[].forEach.call($('filters').children,function(x){x.setAttribute('aria-pressed',x===b)});shelf()};$('filters').appendChild(b);});
-function shelf(){$('shelf').innerHTML='';T.forEach(function(x,i){if(flt!=='All'&&x.s!==flt&&x.f!==flt)return;var d=document.createElement('button');d.type='button';d.className='note'+(x.f==='Video'?' v':'');
+function shelf(){$('shelf').innerHTML='';T.map(function(x,i){return i}).sort(function(a,b){return (T[b].u?1:0)-(T[a].u?1:0)}).forEach(function(i){var x=T[i];if(flt!=='All'&&x.s!==flt&&x.f!==flt)return;var d=document.createElement('button');d.type='button';d.className='note'+(x.f==='Video'?' v':'');
  d.innerHTML=tags(x)+'<h4>'+x.t+'</h4><p>'+x.d+'</p><span class="open">'+(x.f==='Video'?'Watch':'Read')+' →</span>';d.onclick=function(){openT(i)};$('shelf').appendChild(d);});}
 shelf();
 $('surprise').onclick=function(){openT(Math.floor(Math.random()*T.length))};

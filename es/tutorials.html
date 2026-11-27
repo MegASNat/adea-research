@@ -66,23 +66,23 @@
 </section>
 </main>
 <dialog id="dlg"><div class="dlg"><div class="meta" id="dMeta"></div><h3 id="dTitle"></h3><p id="dDesc" style="margin:0;color:var(--muted)"></p>
-  <div class="notice" style="margin-top:18px"><span aria-hidden="true">💡</span><div>Estamos escribiendo los primeros tutoriales. Aquí se abrirá cada uno en cuanto esté listo.</div></div>
-  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn dark" id="dOpen" type="button">Abrir tutorial</button><button class="btn line" id="dClose" type="button">Cerrar</button></div></div></dialog>
+  <div class="notice" style="margin-top:18px"><span aria-hidden="true">💡</span><div id="dNote"></div></div>
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><a class="btn dark" id="dOpen" href="#" target="_blank" rel="noopener">Ir al tutorial →</a><button class="btn line" id="dClose" type="button">Cerrar</button></div></div></dialog>
 
 <script>
 
 var STAGES=['Pregunta','Fuentes','Método','Datos','Redacción','Pulir'];
 var T=[
- {t:'Convierte una curiosidad en una pregunta de investigación',s:'Pregunta',f:'Written',m:7,d:'De "me pregunto por qué…" a algo que realmente puedas responder.'},
+ {t:'Cómo convertir algo que te da curiosidad en una verdadera pregunta de investigación',u:'https://docs.google.com/document/d/1nVnuUoVIyM6Ihmu_fk1vrGmqIl_D9-2k-HOGaQJmmaE/view',s:'Pregunta',f:'Written',m:7,d:'De "me pregunto por qué…" a algo que realmente puedas responder.'},
  {t:'¿Mi pregunta es demasiado grande?',s:'Pregunta',f:'Video',m:4,d:'Una prueba rápida para achicar una pregunta enorme y hacerla posible.'},
  {t:'Encontrar fuentes sin una biblioteca',s:'Fuentes',f:'Written',m:6,d:'Lugares gratuitos para encontrar investigación real, y cómo buscar en ellos.'},
- {t:'Cómo leer un artículo científico si nunca lo has hecho',s:'Fuentes',f:'Written',m:8,d:'Lee primero tres partes. Al principio, sáltate el resto.'},
+ {t:'Cómo leer un artículo de investigación cuando nunca has leído uno',u:'https://docs.google.com/document/d/1zKUi9cPuPixOMhnAbALlxdZV9FQ56WyFb4XdD7TOa6s/view',s:'Fuentes',f:'Written',m:8,d:'Lee primero tres partes. Al principio, sáltate el resto.'},
  {t:'Cómo organizar tus fuentes',s:'Fuentes',f:'Video',m:5,d:'Una tabla sencilla que te ahorra horas después.'},
  {t:'Elegir un método sencillo',s:'Método',f:'Written',m:6,d:'Encuesta, entrevista, experimento o revisión: ¿cuál va contigo?'},
  {t:'Haz tu primera encuesta',s:'Datos',f:'Video',m:6,d:'Preguntas que consiguen respuestas sinceras, no suposiciones.'},
  {t:'Escribir un primer borrador sin bloquearte',s:'Redacción',f:'Written',m:7,d:'Que esté desordenado es parte del proceso. Un plan para tu primera página.'},
  {t:'Citas APA en 5 minutos',s:'Pulir',f:'Video',m:5,d:'El formato, con ejemplos reales que puedes copiar.'},
- {t:'Cómo escribirle a un profesor que no conoces',s:'Pulir',f:'Written',m:6,d:'Un correo corto y amable que la gente sí responde.'}
+ {t:'Cómo escribirle a un profesor sin conocerlo siendo estudiante de colegio',u:'https://docs.google.com/document/d/17Qsj9p0yGwgCHeVGVWiE44ofTihaEcB3xgA5wlWI9P4/view',s:'Pulir',f:'Written',m:6,d:'Un correo corto y amable que la gente sí responde.'}
 ];
 var F=[
  {l:"Todavía no tengo una idea",c:'cat-thinking',say:'Totalmente normal. Todo proyecto empieza con un pequeño "¿y eso por qué?". Busquemos el tuyo.',p:[0,1]},
@@ -93,11 +93,11 @@ var F=[
  {l:"No sé cómo recoger datos",c:'cat-thinking',say:"Empieza simple. Una encuesta pequeña bien hecha vale más que una enorme que nunca se hace.",p:[5,6]}
 ];
 function $(id){return document.getElementById(id)}
-function tags(x){return '<div class="meta"><span class="tag">'+x.s+'</span><span class="tag'+(x.f==='Video'?' v':'')+'">'+(x.f==='Video'?'▶ Video':'✎ Escrito')+' · '+x.m+' min</span></div>'}
+function tags(x){return '<div class="meta"><span class="tag">'+x.s+'</span><span class="tag'+(x.f==='Video'?' v':'')+'">'+(x.f==='Video'?'▶ Video':'✎ Escrito')+' · '+x.m+' min</span>'+(x.u?'<span class="tag" style="background:#FFCB56;color:#0F3040">✓ Listo para leer</span>':'')+'</div>'}
 
 /* tutorial preview */
-function openT(i){var x=T[i];$('dMeta').innerHTML=tags(x).replace('<div class="meta">','').replace(/<\/div>$/,'');$('dTitle').textContent=x.t;$('dDesc').textContent=x.d;try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
-$('dClose').onclick=$('dOpen').onclick=function(){$('dlg').close()};
+function openT(i){var x=T[i];$('dMeta').innerHTML=tags(x).replace('<div class="meta">','').replace(/<\/div>$/,'');$('dTitle').textContent=x.t;$('dDesc').textContent=x.d;$('dNote').textContent=x.u?'Se abre en Google Docs. Gratis, sin iniciar sesión.':'Todavía estamos puliendo este tutorial para ti. ¡Vuelve pronto!';$('dOpen').hidden=!x.u;if(x.u)$('dOpen').href=x.u;try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+$('dClose').onclick=function(){$('dlg').close()};$('dOpen').onclick=function(){setTimeout(function(){$('dlg').close()},100)};
 
 /* "what's going on" */
 F.forEach(function(f){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=f.l;b.setAttribute('aria-pressed','false');
@@ -110,7 +110,7 @@ F.forEach(function(f){var b=document.createElement('button');b.className='chip';
 var flt='Todos';
 ['Todos'].concat(STAGES,['Escritos','Videos']).forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed',o==='Todos');
  b.onclick=function(){flt=o;[].forEach.call($('filters').children,function(x){x.setAttribute('aria-pressed',x===b)});shelf()};$('filters').appendChild(b);});
-function shelf(){$('shelf').innerHTML='';T.forEach(function(x,i){if(flt!=='Todos'&&x.s!==flt&&({Escritos:'Written',Videos:'Video'}[flt]||'')!==x.f)return;var d=document.createElement('button');d.type='button';d.className='note'+(x.f==='Video'?' v':'');
+function shelf(){$('shelf').innerHTML='';T.map(function(x,i){return i}).sort(function(a,b){return (T[b].u?1:0)-(T[a].u?1:0)}).forEach(function(i){var x=T[i];if(flt!=='Todos'&&x.s!==flt&&({Escritos:'Written',Videos:'Video'}[flt]||'')!==x.f)return;var d=document.createElement('button');d.type='button';d.className='note'+(x.f==='Video'?' v':'');
  d.innerHTML=tags(x)+'<h4>'+x.t+'</h4><p>'+x.d+'</p><span class="open">'+(x.f==='Video'?'Ver':'Leer')+' →</span>';d.onclick=function(){openT(i)};$('shelf').appendChild(d);});}
 shelf();
 $('surprise').onclick=function(){openT(Math.floor(Math.random()*T.length))};
