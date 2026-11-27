@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tutoriales · Adea</title>
+<meta name="description" content="Tutoriales escritos y en video, y recursos gratuitos para estudiantes que empiezan a investigar. Abiertos a todos.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="bar">
+    <a class="brand" href="/es"><img src="/adea-logo.png" alt=""><span>Adea</span></a>
+    <a href="/tutorials" hreflang="en" lang="en" style="font-weight:800;font-size:13px;color:var(--ink);text-decoration:none;padding:8px">EN</a>
+    <a class="btn line hide-sm" href="#resources" style="min-height:42px;padding:0 16px;font-size:14px">Recursos</a>
+    <a class="btn dark" href="https://forms.gle/S26qjmFJMjUZgKLQ9" target="_blank" rel="noopener" style="min-height:42px;padding:0 18px;font-size:14px">Únete a Adea</a>
+  </div>
+</header>
+<main class="wrap">
+<section class="view" id="v-tutorials">
+  <p class="crumbs"><a href="/es">← Volver a Adea</a></p>
+  <h1 style="font-size:clamp(34px,5vw,52px);margin-top:6px">Tutoriales</h1>
+  <div class="feel">
+    <div>
+      <h3 style="font-size:24px">¿Qué está pasando con tu investigación?</h3>
+      <p style="margin:6px 0 0;color:var(--muted);font-size:15px">Toca la que suene a ti.</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div aria-live="polite">
+      <div class="catrow"><img class="cat bob" id="feelcat" src="/cats/cat-wondering.png" alt="" style="width:110px;flex:none"><div class="bubble" id="bubble">Elige lo que suene a ti. No hay respuesta incorrecta.</div></div>
+      <div class="picks" id="picks"></div>
+    </div>
+  </div>
+  <div class="shelfhead">
+    <div><p class="hand" style="margin:0;font-size:24px">o solo explora</p><h2>Todos los tutoriales</h2></div>
+    <button class="btn surprise" id="surprise" type="button">🎲 Sorpréndeme</button>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<section class="view" id="resources" style="margin-top:72px;scroll-margin-top:90px">
+    <div class="hi" style="margin-top:6px">
+    <div style="flex:1 1 300px;min-width:0"><h1 style="font-size:clamp(34px,5vw,52px)">Recursos</h1><p style="margin:8px 0 0;color:var(--muted)">Herramientas gratuitas para encontrar, organizar y compartir tu investigación.</p></div>
+    <img class="cat bob" src="/cats/cat-thinking.png" alt="" style="width:110px">
+  </div>
+  <div class="rgrid">
+    <div class="rbox"><h3>Encuentra investigación real</h3><ul>
+      <li><a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a><span>Busca artículos científicos de cualquier campo.</span></li>
+      <li><a href="https://core.ac.uk" target="_blank" rel="noopener">CORE</a><span>Millones de artículos gratuitos y abiertos.</span></li>
+      <li><a href="https://doaj.org" target="_blank" rel="noopener">DOAJ</a><span>Revistas gratuitas que puedes leer completas.</span></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a><span>Investigación en salud y biología.</span></li></ul></div>
+    <div class="rbox"><h3>Mantén todo organizado</h3><ul>
+      <li><a href="https://www.zotero.org" target="_blank" rel="noopener">Zotero</a><span>Guarda tus fuentes y crea citas.</span></li>
+      <li><a href="#resources">Plantilla para registrar fuentes</a><span>Una hoja sencilla para lo que lees. (Adea, muy pronto)</span></li>
+      <li><a href="#resources">Hoja para tu pregunta de investigación</a><span>Convierte una idea grande en una buena pregunta. (Adea, muy pronto)</span></li></ul></div>
+    <div class="rbox"><h3>Recoge y comparte</h3><ul>
+      <li><a href="https://forms.google.com" target="_blank" rel="noopener">Google Forms</a><span>Crea una encuesta gratis en minutos.</span></li>
+      <li><a href="https://www.canva.com" target="_blank" rel="noopener">Canva</a><span>Pósteres y diapositivas para tus hallazgos.</span></li>
+      <li><a href="#resources">Pregunta a la comunidad</a><span>¿Te atascaste? Alguien ya pasó por eso.</span></li></ul></div>
+  </div>
+</section>
+</main>
+<dialog id="dlg"><div class="dlg"><div class="meta" id="dMeta"></div><h3 id="dTitle"></h3><p id="dDesc" style="margin:0;color:var(--muted)"></p>
+  <div class="notice" style="margin-top:18px"><span aria-hidden="true">💡</span><div>Estamos escribiendo los primeros tutoriales. Aquí se abrirá cada uno en cuanto esté listo.</div></div>
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn dark" id="dOpen" type="button">Abrir tutorial</button><button class="btn line" id="dClose" type="button">Cerrar</button></div></div></dialog>
+
+<script>
+
+var STAGES=['Pregunta','Fuentes','Método','Datos','Redacción','Pulir'];
+var T=[
+ {t:'Convierte una curiosidad en una pregunta de investigación',s:'Pregunta',f:'Written',m:7,d:'De "me pregunto por qué…" a algo que realmente puedas responder.'},
+ {t:'¿Mi pregunta es demasiado grande?',s:'Pregunta',f:'Video',m:4,d:'Una prueba rápida para achicar una pregunta enorme y hacerla posible.'},
+ {t:'Encontrar fuentes sin una biblioteca',s:'Fuentes',f:'Written',m:6,d:'Lugares gratuitos para encontrar investigación real, y cómo buscar en ellos.'},
+ {t:'Cómo leer un artículo científico si nunca lo has hecho',s:'Fuentes',f:'Written',m:8,d:'Lee primero tres partes. Al principio, sáltate el resto.'},
+ {t:'Cómo organizar tus fuentes',s:'Fuentes',f:'Video',m:5,d:'Una tabla sencilla que te ahorra horas después.'},
+ {t:'Elegir un método sencillo',s:'Método',f:'Written',m:6,d:'Encuesta, entrevista, experimento o revisión: ¿cuál va contigo?'},
+ {t:'Haz tu primera encuesta',s:'Datos',f:'Video',m:6,d:'Preguntas que consiguen respuestas sinceras, no suposiciones.'},
+ {t:'Escribir un primer borrador sin bloquearte',s:'Redacción',f:'Written',m:7,d:'Que esté desordenado es parte del proceso. Un plan para tu primera página.'},
+ {t:'Citas APA en 5 minutos',s:'Pulir',f:'Video',m:5,d:'El formato, con ejemplos reales que puedes copiar.'},
+ {t:'Cómo escribirle a un profesor que no conoces',s:'Pulir',f:'Written',m:6,d:'Un correo corto y amable que la gente sí responde.'}
+];
+var F=[
+ {l:"Todavía no tengo una idea",c:'cat-thinking',say:'Totalmente normal. Todo proyecto empieza con un pequeño "¿y eso por qué?". Busquemos el tuyo.',p:[0,1]},
+ {l:"Me estoy ahogando en fuentes",c:'cat-reading',say:"Respira. No necesitas leerlo todo, solo las pocas cosas correctas.",p:[3,4,2]},
+ {l:"Me da miedo escribirle a un profesor",c:'cat-writing',say:"Reciben correos como el tuyo todo el tiempo, y a muchos les encanta ayudar a estudiantes.",p:[9]},
+ {l:"Me bloqueé escribiendo mi borrador",c:'cat-writing',say:"Los primeros borradores son desordenados a propósito. Escribamos solo una página.",p:[7]},
+ {l:"Mis citas son un desastre",c:'cat-excited',say:"En cinco minutos quedarán ordenadas. Arreglémoslas juntos.",p:[8,4]},
+ {l:"No sé cómo recoger datos",c:'cat-thinking',say:"Empieza simple. Una encuesta pequeña bien hecha vale más que una enorme que nunca se hace.",p:[5,6]}
+];
+function $(id){return document.getElementById(id)}
+function tags(x){return '<div class="meta"><span class="tag">'+x.s+'</span><span class="tag'+(x.f==='Video'?' v':'')+'">'+(x.f==='Video'?'▶ Video':'✎ Escrito')+' · '+x.m+' min</span></div>'}
+
+/* tutorial preview */
+function openT(i){var x=T[i];$('dMeta').innerHTML=tags(x).replace('<div class="meta">','').replace(/<\/div>$/,'');$('dTitle').textContent=x.t;$('dDesc').textContent=x.d;try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}}
+$('dClose').onclick=$('dOpen').onclick=function(){$('dlg').close()};
+
+/* "what's going on" */
+F.forEach(function(f){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=f.l;b.setAttribute('aria-pressed','false');
+ b.onclick=function(){[].forEach.call($('chips').children,function(o){o.setAttribute('aria-pressed',o===b)});$('feelcat').src='/cats/'+f.c+'.png';$('bubble').textContent=f.say;
+  $('picks').innerHTML=f.p.map(function(k){return '<button type="button" class="tcard" data-i="'+k+'">'+tags(T[k])+'<h4>'+T[k].t+'</h4><p>'+T[k].d+'</p></button>'}).join('');
+  [].forEach.call($('picks').children,function(c){c.onclick=function(){openT(+c.dataset.i)}});};
+ $('chips').appendChild(b);});
+
+/* shelf */
+var flt='Todos';
+['Todos'].concat(STAGES,['Escritos','Videos']).forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o;b.setAttribute('aria-pressed',o==='Todos');
+ b.onclick=function(){flt=o;[].forEach.call($('filters').children,function(x){x.setAttribute('aria-pressed',x===b)});shelf()};$('filters').appendChild(b);});
+function shelf(){$('shelf').innerHTML='';T.forEach(function(x,i){if(flt!=='Todos'&&x.s!==flt&&({Escritos:'Written',Videos:'Video'}[flt]||'')!==x.f)return;var d=document.createElement('button');d.type='button';d.className='note'+(x.f==='Video'?' v':'');
+ d.innerHTML=tags(x)+'<h4>'+x.t+'</h4><p>'+x.d+'</p><span class="open">'+(x.f==='Video'?'Ver':'Leer')+' →</span>';d.onclick=function(){openT(i)};$('shelf').appendChild(d);});}
+shelf();
+$('surprise').onclick=function(){openT(Math.floor(Math.random()*T.length))};
+
+
+</script>
+<script src="/cookie-notice.js" defer></script>
+</body>
+</html>
