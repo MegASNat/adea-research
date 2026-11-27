@@ -1,1 +1,7 @@
-{ "cleanUrls": true }
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/signin", "destination": "/tutorials", "permanent": false },
+    { "source": "/space", "destination": "/tutorials", "permanent": false }
+  ]
+}
